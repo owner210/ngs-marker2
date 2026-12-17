@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iowa Survey Marker Finder</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+<style>
+html,body{height:100%;margin:0;font-family:system-ui,sans-serif}
+#map{position:absolute;inset:0 0 0 280px}
+#side{position:absolute;top:0;bottom:0;left:0;width:280px;overflow:auto;padding:10px;box-sizing:border-box;background:#f7f7f7}
+#side h1{font-size:18px;margin:0 0 8px}
+#side label{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:14px}
+#side img{width:20px;height:20px}
+input[type=text]{width:100%;padding:6px;box-sizing:border-box}
+button{margin:4px 4px 4px 0;padding:6px 10px}
+@media(max-width:700px){#map{inset:200px 0 0 0}#side{width:100%;bottom:auto;height:200px}}
+</style></head><body>
+<div id="side">
+<h1>Iowa Survey Markers</h1>
+<input id="q" type="text" placeholder="Search PID or name...">
+<div id="types"></div>
+<label><input type="checkbox" id="hideFound"> Hide marks I've found</label>
+<button id="locate">Near me</button>
+<div id="count" style="font-size:13px;margin-top:6px"></div>
+<p style="font-size:12px;color:#555">Data: NOAA National Geodetic Survey. Always check the official datasheet before relying on a position.</p>
+</div>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script>
+const CATS={benchmark:"Bench mark",triangulation:"Triangulation station",horizontal:"Horizontal control disk",
+reference:"Reference mark",azimuth:"Azimuth mark",tidal:"Tidal station",boundary:"Boundary marker",
+traverse:"Traverse station",rod:"Rod / pipe",other:"Other",unknown:"Unknown"};
+const icons={};
+for(const k in CATS) icons[k]=L.icon({iconUrl:`icons/${k}.svg`,iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-12]});
+const map=L.map('map').setView([41.9,-93.5],7);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+const cluster=L.markerClusterGroup({chunkedLoading:true,maxClusterRadius:45}).addTo(map);
+const found=new Set(JSON.parse(localStorage.getItem('found')||'[]'));
+let feats=[];const active=new Set(Object.keys(CATS));
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function popup(p){
+ const sheet=`https://www.ngs.noaa.gov/cgi-bin/ds_mark.prl?PidBox=${p.pid}`;
+ return `<b>${esc(p.name)||p.pid}</b><br>PID: ${p.pid} &middot; ${esc(p.county)}<br>
+ Type: ${esc(p.markerText||CATS[p.category])}${p.scaled?'<br><i>Approximate (scaled) position</i>':''}${p.status?'<br><b>Possibly '+p.status+'</b>':''}
+ <div style="max-height:120px;overflow:auto;font-size:12px;margin:6px 0">${esc(p.desc)}</div>
+ <a href="${sheet}" target="_blank" rel="noopener">Official datasheet</a><br>
+ <label><input type="checkbox" ${found.has(p.pid)?'checked':''} onchange="toggleFound('${p.pid}',this.checked)"> I found it</label>`;
+}
+function toggleFound(pid,v){v?found.add(pid):found.delete(pid);localStorage.setItem('found',JSON.stringify([...found]));}
+function render(){
+ const q=document.getElementById('q').value.trim().toLowerCase();
+ const hide=document.getElementById('hideFound').checked;
+ cluster.clearLayers();const ms=[];
+ for(const f of feats){const p=f.properties;
+  if(!active.has(p.category))continue;
+  if(hide&&found.has(p.pid))continue;
+  if(q&&!(p.pid.toLowerCase().includes(q)||(p.name||'').toLowerCase().includes(q)))continue;
+  const [lo,la]=f.geometry.coordinates;
+  ms.push(L.marker([la,lo],{icon:icons[p.category]||icons.other}).bindPopup(()=>popup(p)));}
+ cluster.addLayers(ms);
+ document.getElementById('count').textContent=ms.length+' marks shown';
+}
+function buildFilters(){
+ const box=document.getElementById('types');const counts={};
+ feats.forEach(f=>counts[f.properties.category]=(counts[f.properties.category]||0)+1);
+ for(const k in CATS){if(!counts[k])continue;
+  const l=document.createElement('label');
+  l.innerHTML=`<input type="checkbox" checked data-k="${k}"><img src="icons/${k}.svg"> ${CATS[k]} (${counts[k]})`;
+  l.querySelector('input').onchange=e=>{e.target.checked?active.add(k):active.delete(k);render();};
+  box.appendChild(l);}
+}
+document.getElementById('q').oninput=render;
+document.getElementById('hideFound').onchange=render;
+document.getElementById('locate').onclick=()=>map.locate({setView:true,maxZoom:14});
+map.on('locationfound',e=>L.circleMarker(e.latlng,{radius:8}).addTo(map));
+fetch('data/marks.geojson').then(r=>r.json()).then(d=>{feats=d.features;buildFilters();render();});
+</script></body></html>

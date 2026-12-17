@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>IA.zip converter</title>
+<style>body{font-family:system-ui,sans-serif;max-width:600px;margin:30px auto;padding:0 12px}button{padding:8px 14px;margin-top:10px}</style>
+</head><body>
+<h1>Step 1: Convert IA.zip</h1>
+<p>Pick your <b>IA.zip</b>. Everything runs in your browser (nothing is uploaded). When it finishes, download <code>marks.geojson</code> and put it in the <code>data</code> folder, replacing the sample.</p>
+<input type="file" id="f" accept=".zip,.dat,.txt">
+<p id="s"></p>
+<button id="dl" style="display:none">Download marks.geojson</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const CATS={DB:"benchmark",DV:"benchmark",B:"benchmark",DS:"triangulation",DH:"horizontal",DD:"horizontal",DR:"reference",DZ:"azimuth",DJ:"tidal",DU:"boundary",DE:"traverse",I:"rod",F:"rod",P:"other"};
+const KEYS=[["BENCH","benchmark"],["TRIANG","triangulation"],["REFERENCE","reference"],["AZIMUTH","azimuth"],["TIDAL","tidal"],["BOUNDARY","boundary"],["TRAVERSE","traverse"],["ROD","rod"],["HORIZONTAL","horizontal"],["DISK","horizontal"]];
+function catFor(code,text){if(CATS[code])return CATS[code];const t=text.toUpperCase();for(const[k,c]of KEYS)if(t.includes(k))return c;return code?"other":"unknown";}
+const POS=/POSITION-\s+(\d+)\s+(\d+)\s+([\d.]+)\(N\)\s+(\d+)\s+(\d+)\s+([\d.]+)\(W\)\s*(\S*)/;
+const dms=(d,m,s)=>+d+m/60+parseFloat(s)/3600;
+function parseSheet(sheet){
+ const lines=sheet.split(/\r?\n/).map(l=>l.length>7?l.slice(7):"");
+ const body=lines.join("\n");
+ const pid=body.match(/\bPID\s+-\s+(\w{6})/);if(!pid)return null;
+ let m=null;
+ for(const pat of["NAD 83","NAD_83","ITRF","WGS"]){m=lines.filter(l=>l.includes(pat)).join("\n").match(POS);if(m)break;}
+ if(!m)m=body.match(POS);
+ if(!m)return null;
+ const g=r=>{const x=body.match(r);return x?x[1].trim():"";};
+ const mk=body.match(/MARKER:\s*(\w+)\s*=\s*([^\n]+)/);
+ const code=mk?mk[1]:"",mt=mk?mk[2].trim():"";
+ let desc="";const d=body.match(/STATION DESCRIPTION\s*\n([\s\S]*)/);
+ if(d)desc=d[1].split("\n").map(x=>x.trim()).filter(Boolean).join(" ").slice(0,1500);
+ const status=/(DESTROYED|NOT FOUND|MARK (IS )?MISSING)/.test(body.slice(-3000).toUpperCase())?"destroyed":"";
+ return{type:"Feature",geometry:{type:"Point",coordinates:[+(-dms(m[4],m[5],m[6])).toFixed(6),+dms(m[1],m[2],m[3]).toFixed(6)]},
+ properties:{pid:pid[1],name:g(/DESIGNATION\s+-\s+([^\n]+)/),county:g(/STATE\/COUNTY-\s*([^\n]+)/),marker:code,markerText:mt,category:catFor(code,mt),
+ setting:g(/SETTING:\s*([^\n]+)/),stamping:g(/STAMPING:\s*([^\n]+)/),scaled:/SCALED/i.test(m[7]||""),status,desc}};
+}
+const s=document.getElementById("s"),dl=document.getElementById("dl");let out="";
+document.getElementById("f").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ s.textContent="Reading...";const texts=[];
+ try{
+  if(file.name.toLowerCase().endsWith(".zip")){
+   const z=await JSZip.loadAsync(file);
+   for(const n of Object.keys(z.files)){if(z.files[n].dir)continue;texts.push(await z.files[n].async("string"));}
+  }else texts.push(await file.text());
+  const feats=[],seen=new Set();
+  for(const t of texts)for(const sh of t.split(/^1\s+National Geodetic Survey/m)){
+   const f=parseSheet(sh);if(f&&!seen.has(f.properties.pid)){seen.add(f.properties.pid);feats.push(f);}}
+  out=JSON.stringify({type:"FeatureCollection",features:feats});
+  s.textContent="Done: "+feats.length+" marks found.";dl.style.display="inline-block";
+ }catch(err){s.textContent="Error: "+err.message;}
+};
+dl.onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([out],{type:"application/json"}));a.download="marks.geojson";a.click();};
+</script></body></html>
