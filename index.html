@@ -322,9 +322,10 @@ function renderLog(){
  const pid=selected,l=logs[pid]||{},s=l.s||'';
  $('t2').innerHTML=`<div class="btns" style="margin-top:0"><button class="btn ${s==='found'?'g':''}" id="lF">✓ Found it</button><button class="btn ${s==='dnf'?'r':''}" id="lN">✕ Not found</button></div>
  <textarea id="lNote" placeholder="Notes (condition, photos taken, etc.)">${esc(l.note)}</textarea>
- <div class="btns"><button class="btn d" id="lS">Save note</button>${s?'<button class="btn" id="lC">Clear log</button>':''}</div>
+ <div class="btns"><button class="btn d" id="lS">Save note</button><button class="btn" id="lNGS">Submit to NGS</button>${s?'<button class="btn" id="lC">Clear log</button>':''}</div>
  ${s?`<div class="log"><b>${s==='found'?'Found it':'Did not find'}</b><div class="sub">${new Date(l.t).toLocaleString()}</div></div>`:'<div class="empty">No log yet.</div>'}`;
  const set=v=>{const o=logs[pid]||{};logs[pid]={s:v,t:Date.now(),note:$('lNote').value};save();renderLog();draw();};
+ $('lNGS').onclick=()=>{try{navigator.clipboard.writeText(pid);}catch(e){}window.open('https://www.ngs.noaa.gov/surveys/mark-recovery/','ngsform','popup=yes,width=520,height=820');alert('PID '+pid+' copied. Paste it into the Marker ID field in the NGS form.');};
  $('lF').onclick=()=>set('found');$('lN').onclick=()=>set('dnf');
  $('lS').onclick=()=>{const o=logs[pid]||{t:Date.now()};o.note=$('lNote').value;logs[pid]=o;save();renderLog();};
  if($('lC'))$('lC').onclick=()=>{delete logs[pid];save();renderLog();draw();};
