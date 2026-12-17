@@ -5,10 +5,10 @@
 <title>Survey Marker Finder</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
- *{scrollbar-width:none;-ms-overflow-style:none}
-*::-webkit-scrollbar{display:none}
 :root{--bar:#424242;--bar2:#303030;--acc:#8bc34a;--bg:#fafafa;--txt:#212121}
 *{box-sizing:border-box}
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none}
 html,body{height:100%;margin:0;font-family:Roboto,system-ui,sans-serif;overflow:hidden;background:var(--bg);color:var(--txt);-webkit-tap-highlight-color:transparent}
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
 #appbar{height:56px;background:var(--bar);color:#fff;display:flex;align-items:center;padding:0 8px 0 16px;gap:8px;box-shadow:0 2px 4px rgba(0,0,0,.4);z-index:1300;flex:none}
@@ -100,7 +100,7 @@ textarea{width:100%;min-height:80px;font:inherit;padding:8px;border:1px solid #b
 .av{width:64px;height:64px;border-radius:50%;background:#8bc34a;color:#1b1b1b;font-size:30px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none}
 .prof h2{font-size:20px}.prof .sub{color:#bdbdbd}
 .prof button{margin-left:auto;background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:6px;padding:8px 12px;cursor:pointer}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);margin:0 16px;transform:translateY(-14px);border-radius:8px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);margin:14px 16px;text-align:center}
 .stats div{padding:12px 4px}.stats b{display:block;font-size:22px}.stats span{font-size:12px;color:#666}
 .card{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.25);margin:0 16px 14px;padding:12px 14px}
 .card h3{margin:0 0 8px;font-size:14px;color:#555;text-transform:uppercase;letter-spacing:.4px}
@@ -130,6 +130,7 @@ textarea{width:100%;min-height:80px;font:inherit;padding:8px;border:1px solid #b
 body.weird .ib{color:#fff}body.weird .mk img{filter:none}body.weird #nav .emo{font-size:22px}
 .opt{display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;border-bottom:1px solid #eee}
 .opt .pv{display:flex;gap:4px}.opt .pv img{width:26px;height:26px}.opt small{display:block;color:#777}
+*{border-radius:0 !important}
 </style></head><body>
 <div id="app">
  <div id="appbar"><div class="brand"><div class="logo"><i data-u="iowa"></i></div><div style="min-width:0"><div class="t1">Iowa Survey Markers</div><div class="t2" id="sub">Home</div></div></div>
@@ -323,8 +324,9 @@ function openSheet(pid){
  const o=pos?`${fmt(dist(pos.lat,pos.lng,la,lo))}`:'';
  $('sheet').innerHTML=`<div class="grab"></div><div class="row"><img class="t" src="${ic(p.category)}"><div style="flex:1"><h2>${esc(p.name)||p.pid}</h2>
  <div class="sub">${p.pid} · ${esc(p.markerText||CATS[p.category])}${o?' · '+o:''}</div></div></div>
- <div class="btns"><button class="btn d" id="sDet">${U('info')} Details</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}">${U('nav')} Navigate</a></div>`;
+ <div class="btns"><button class="btn d" id="sDet">${U('info')} Details</button><button class="btn" id="sFound">${U('check')} ${s==='found'?'Found (undo)':'Found'}</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}">${U('nav')} Navigate</a></div>`;
  $('sheet').classList.add('open');$('sDet').onclick=()=>openDetail(pid);
+ $('sFound').onclick=()=>{if(st(pid)==='found')delete logs[pid];else logs[pid]={s:'found',t:Date.now(),note:(logs[pid]&&logs[pid].note)||''};save();openSheet(pid);draw();};
  let y0=null;const sh=$('sheet');sh.ontouchstart=e=>y0=e.touches[0].clientY;sh.ontouchend=e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>50)sh.classList.remove('open');y0=null;};
 }
 let meMarker,watching=false;
