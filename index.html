@@ -130,11 +130,24 @@ textarea{width:100%;min-height:80px;font:inherit;padding:8px;border:1px solid #b
 body.weird .ib{color:#fff}body.weird .mk img{filter:none}body.weird #nav .emo{font-size:22px}
 .opt{display:flex;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;border-bottom:1px solid #eee}
 .opt .pv{display:flex;gap:4px}.opt .pv img{width:26px;height:26px}.opt small{display:block;color:#777}
+
+.mapOnly,.homeOnly{display:none}
+#appbar.pg-map .mapOnly,#appbar.pg-home .homeOnly{display:inline-block}
+body.dark{--bar:#161616;--bar2:#0e0e0e;--bg:#121212;--txt:#e6e6e6;background:#121212;color:#e6e6e6;color-scheme:dark}
+body.dark .sheet,body.dark .item,body.dark .sbox,body.dark .stats,body.dark .card,body.dark .log,body.dark .menu,body.dark .msheet,body.dark .mh,body.dark .chp,body.dark .flt label,body.dark .tile{background:#1e1e1e;color:#e6e6e6}
+body.dark .btn{background:#333;color:#eee}body.dark .btn.d{background:#000;color:#fff}
+body.dark .item,body.dark .kv,body.dark .mh,body.dark .opt,body.dark .flt label{border-color:#333}
+body.dark .item:active,body.dark .menu div:active{background:#2a2a2a}
+body.dark .sub,body.dark .stats span,body.dark .info,body.dark .card h3,body.dark .kv b,body.dark .empty,body.dark .sec,body.dark .opt small,body.dark .pr em,body.dark .item .d{color:#a8a8a8}
+body.dark textarea,body.dark select,body.dark .sbox input{background:#2a2a2a;color:#eee;border-color:#444}
+body.dark .pr .bar{background:#333}body.dark .warnb{background:#2a2a2a}
+body.dark .chp{border-color:#555}body.dark .grab{background:#555}
+body.dark .mh button{color:#9ccc65}
 *{border-radius:0 !important}
 </style></head><body>
 <div id="app">
- <div id="appbar"><div class="brand"><div class="logo"><i data-u="iowa"></i></div><div style="min-width:0"><div class="t1">Iowa Survey Markers</div><div class="t2" id="sub">Home</div></div></div>
-  <button class="ib" id="bMaps" title="Switch map"><i data-u="layers"></i></button><button class="ib" id="bFilt" title="Filter"><i data-u="filter"></i><i class="dot" id="fdot"></i></button><button class="ib" id="bMenu"><i data-u="menu"></i></button></div>
+ <div id="appbar" class="pg-home"><div class="brand"><div class="logo"><i data-u="iowa"></i></div><div style="min-width:0"><div class="t1" id="appT">Temporary</div><div class="t2" id="sub">Iowa Survey Markers</div></div></div>
+  <button class="ib homeOnly" id="bGear" title="Settings"><i data-u="gear"></i></button><button class="ib mapOnly" id="bMaps" title="Switch map"><i data-u="layers"></i></button><button class="ib mapOnly" id="bFilt" title="Filter"><i data-u="filter"></i><i class="dot" id="fdot"></i></button><button class="ib mapOnly" id="bMenu"><i data-u="menu"></i></button></div>
  <div id="pages">
   <div class="page on" id="p-home"></div>
   <div class="page" id="p-map"><div id="map"></div><div class="chip" id="chip"></div>
@@ -167,8 +180,8 @@ const MK={"benchmark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 
 const UI={"home": "<path d=\"M4 11l8-7 8 7v9H4z\"/><path class=\"ac\" d=\"M10 20v-5h4v5\"/>", "found": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path class=\"ac\" d=\"M8.5 12.5l2.5 2.5 4.5-5\"/>", "map": "<path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z\"/><path class=\"ac\" d=\"M9 4v14M15 6v14\"/>", "search": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path class=\"ac\" d=\"M15.5 15.5L20 20\"/>", "near": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle class=\"ac f\" cx=\"12\" cy=\"12\" r=\"2.8\"/>", "layers": "<path d=\"M12 3l9 5-9 5-9-5z\"/><path class=\"ac\" d=\"M3 12l9 5 9-5\"/><path d=\"M3 16l9 5 9-5\"/>", "filter": "<path d=\"M4 5h16l-6 8v6l-4-2v-4z\"/><path class=\"ac\" d=\"M9 8h6\"/>", "menu": "<circle cx=\"12\" cy=\"5\" r=\"1.6\" class=\"f\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" class=\"f\"/><circle cx=\"12\" cy=\"19\" r=\"1.6\" class=\"f\"/>", "locate": "<circle cx=\"12\" cy=\"12\" r=\"6\"/><path d=\"M12 2v4M12 18v4M2 12h4M18 12h4\"/><circle class=\"ac f\" cx=\"12\" cy=\"12\" r=\"2\"/>", "back": "<path d=\"M13 5l-7 7 7 7\"/><path class=\"ac\" d=\"M6 12h14\"/>", "check": "<path class=\"ac\" d=\"M5 12.5l4.5 4.5L19 7\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "save": "<path d=\"M5 4h11l3 3v13H5z\"/><path class=\"ac\" d=\"M8 4v5h7V4\"/>", "trash": "<path d=\"M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13\"/><path class=\"ac\" d=\"M10 11v6M14 11v6\"/>", "upload": "<path d=\"M5 20h14\"/><path class=\"ac\" d=\"M12 16V4M7 9l5-5 5 5\"/>", "download": "<path d=\"M5 20h14\"/><path class=\"ac\" d=\"M12 4v12M7 11l5 5 5-5\"/>", "doc": "<path d=\"M6 3h9l4 4v14H6z\"/><path class=\"ac\" d=\"M9 12h7M9 16h7\"/>", "nav": "<path d=\"M4 11l16-7-7 16-2-7z\"/><path class=\"ac\" d=\"M11 13l9-9\"/>", "pin": "<path d=\"M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z\"/><circle class=\"ac f\" cx=\"12\" cy=\"10\" r=\"2.2\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path class=\"ac\" d=\"M12 11v5M12 8v.1\"/>", "desc": "<path d=\"M5 6h14M5 11h14M5 16h9\"/><path class=\"ac\" d=\"M5 21h5\"/>", "log": "<path d=\"M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z\"/><path class=\"ac\" d=\"M9 9h6M9 13h6\"/>", "edit": "<path d=\"M4 20l1-4L16 5l3 3L8 19z\"/><path class=\"ac\" d=\"M14 7l3 3\"/>", "reset": "<path d=\"M5 12a7 7 0 1 0 2.5-5.4\"/><path class=\"ac\" d=\"M4 5v4h4\"/>", "close": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "all": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path class=\"ac\" d=\"M8 12.5l3 3 5-6\"/>", "hide": "<path d=\"M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z\"/><path class=\"ac\" d=\"M4 4l16 16\"/>", "warn": "<path d=\"M12 3l10 18H2z\"/><path class=\"ac\" d=\"M12 10v5M12 18v.1\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7z\"/>", "county": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"1\"/><path d=\"M4 12h16\"/><path class=\"ac\" d=\"M12 4v16\"/>", "gear":'<circle cx="12" cy="12" r="3"/><path class="ac" d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',"iowa": "<path d=\"M3 5h12.5l1.5 1.5L19 8l1 2.5-1.5 2.5 1.5 2-1.5 3-2 2H3z\"/><circle class=\"ac f\" cx=\"19.2\" cy=\"10.2\" r=\"1.7\"/>", "empty": "<path d=\"M3 8l9-5 9 5v9l-9 5-9-5z\"/><path class=\"ac\" d=\"M3 8l9 5 9-5M12 13v9\"/>"};
 const MKW={"benchmark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#1e88e5\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "triangulation": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,3 29,28 3,28\" fill=\"#e53935\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "horizontal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,2 30,16 16,30 2,16\" fill=\"#8e24aa\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "reference": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#fb8c00\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "azimuth": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,2 20,12 30,12 22,19 25,29 16,23 7,29 10,19 2,12 12,12\" fill=\"#00897b\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "tidal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#00acc1\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "boundary": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#6d4c41\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "traverse": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,3 29,28 3,28\" fill=\"#7cb342\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "rod": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,2 30,16 16,30 2,16\" fill=\"#546e7a\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "other": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#757575\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "unknown": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#9e9e9e\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>"};
 const EMO={"home": "⌂", "found": "✔", "map": "🗺", "search": "🔍", "near": "◉", "layers": "🗺️", "filter": "⛃", "menu": "⋮", "locate": "◎", "back": "←", "check": "✓", "x": "✕", "gear": "⚙"};
-let THEME=localStorage.getItem('theme')==='weird'?'weird':'grey';
-document.body.classList.toggle('weird',THEME==='weird');
+let THEME=['weird','dark'].includes(localStorage.getItem('theme'))?localStorage.getItem('theme'):'grey';
+document.body.classList.toggle('weird',THEME==='weird');document.body.classList.toggle('dark',THEME==='dark');
 const icT=(t,k)=>{const s=t==='weird'?MKW:MK;return 'data:image/svg+xml,'+encodeURIComponent(s[k]||s.other);};
 const ic=k=>icT(THEME,k);
 const U=(n,c)=>THEME==='weird'&&EMO[n]?`<span class="ui emo">${EMO[n]}</span>`:`<svg class="ui ${c||''}" viewBox="0 0 24 24" aria-hidden="true">${UI[n]||''}</svg>`;
@@ -193,16 +206,17 @@ const visible=f=>{const p=f.properties,s=st(p.pid);
 const origin=()=>pos||(map?{lat:map.getCenter().lat,lng:map.getCenter().lng}:{lat:41.9,lng:-93.5});
 
 /* ---------- navigation ---------- */
-const TITLES={home:'Survey Markers',map:'Map',search:'Search',near:'Nearby',found:'Logged markers',filter:'Filter'};
+const TITLES={home:'Temporary',map:'Map',search:'Search',near:'Nearby',found:'Logged markers',filter:'Filter'};
 function show(p){
  if(p==='filter'){openFilter();return;}
  cur=p;document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+p));
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
- $('sub').textContent=TITLES[p];$('menu').classList.remove('on');
+ $('appT').textContent=TITLES[p];$('appbar').className='pg-'+p;$('menu').classList.remove('on');
  if(p==='map'){setTimeout(()=>{map.invalidateSize();draw();},50);}
  if(p==='home')buildHome();if(p==='near')buildNear();if(p==='found')buildFound();if(p==='search')buildSearch();if(p==='filter')buildFilter();
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
+$('bGear').onclick=()=>openSettings();
 $('bMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('on');};
 document.addEventListener('click',()=>$('menu').classList.remove('on'));
 $('mF').onclick=()=>openFilter();
@@ -220,20 +234,15 @@ function buildHome(){
  const tot={},fnd={};feats.forEach(f=>tot[f.properties.category]=(tot[f.properties.category]||0)+1);
  found.forEach(([k])=>{const c=byPid.get(k).properties.category;fnd[c]=(fnd[c]||0)+1;});
  const recent=L_.sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,5);
- $('p-home').innerHTML=`<div class="prof"><div class="av">${profile.name==='Surveyor'?U('person'):esc((profile.name||'?')[0].toUpperCase())}</div><div><h2>${esc(profile.name)}</h2><div class="sub">Member since ${new Date(profile.since).toLocaleDateString()}</div><div class="sub">${window.cloudUser?'Synced: '+esc(window.cloudUser.email||''):'Saved on this device'}</div></div><button id="pEdit">${U('edit')} Edit</button><button id="pSet" title="Settings" style="margin-left:6px">${U('gear')}</button></div>
+ $('p-home').innerHTML=`<div class="prof"><div class="av">${profile.name==='Surveyor'?U('person'):esc((profile.name||'?')[0].toUpperCase())}</div><div><h2>${esc(profile.name)}</h2><div class="sub">Member since ${new Date(profile.since).toLocaleDateString()}</div><div class="sub">${window.cloudUser?'Synced: '+esc(window.cloudUser.email||''):'Saved on this device'}</div></div><button id="pEdit">${U('edit')} Edit</button></div>
  <div class="stats"><div>${U('check')}<b>${found.length}</b><span>Found</span></div><div>${U('x')}<b>${dnf.length}</b><span>Not found</span></div><div>${U('county')}<b>${counties.size}</b><span>Counties</span></div></div>
  <div style="padding:0 16px 14px"><div class="sbox" style="margin:0"><input id="hq" placeholder="PID, name or lat,lon"><button id="hgo">${U('search')}</button></div></div>
  <div class="card"><h3>Progress by type</h3>${Object.keys(tot).map(k=>`<div class="pr"><img src="${ic(k)}"><span style="width:110px">${CATS[k]}</span><div class="bar"><i style="width:${(fnd[k]||0)/tot[k]*100}%"></i></div><em>${fnd[k]||0} / ${tot[k]}</em></div>`).join('')||'<div class="sub">No data loaded.</div>'}</div>
  <div class="card"><h3>Recent logs</h3>${recent.length?recent.map(([k,l])=>`<div class="pr" style="cursor:pointer" data-pid="${k}"><img src="${ic(byPid.get(k).properties.category)}"><span style="flex:1">${esc(byPid.get(k).properties.name||k)}</span><em style="min-width:90px">${l.s==='found'?U('check'):U('x')} ${new Date(l.t).toLocaleDateString()}</em></div>`).join(''):'<div class="sub">Nothing yet. Open a marker and tap Found.</div>'}</div>
  <div class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Account</b><div class="sub">${window.cloudUser?'Signed in. Logs sync to your account.':'Sign in to back up and sync your logs.'}</div></div><button class="btn" id="acctBtn">${window.cloudUser?'Sign out':'Sign in with Google'}</button><button class="btn" id="expBtn">Export</button></div>
- <div class="card" id="setRow" style="cursor:pointer;display:flex;align-items:center;gap:12px">${U('gear')}<div style="flex:1"><b>Settings</b><div class="sub">Theme: ${THEME==='weird'?'Weird Theme':'Grey Theme'} (AI Slop)</div></div></div>
- <div class="grid" style="padding:0 16px 16px">
-  <button class="tile" data-g="map">${U('map')}Map</button><button class="tile" data-g="near">${U('near')}Nearby</button>
-  <button class="tile" data-g="found">${U('found')}Logged</button><button class="tile" data-g="filter">${U('filter')}Filter</button></div>
  <div class="info" style="padding:0 16px 20px;margin:0"><b>${feats.length.toLocaleString()}</b> markers loaded · Location: ${pos?ddm(pos.lat,'N','S')+' '+ddm(pos.lng,'E','W'):'not acquired'}<br>Data: NOAA National Geodetic Survey</div>`;
- document.querySelectorAll('#p-home [data-g]').forEach(b=>b.onclick=()=>show(b.dataset.g));
- document.querySelectorAll('#p-home [data-pid]').forEach(b=>b.onclick=()=>openDetail(b.dataset.pid));
- $('pSet').onclick=openSettings;$('setRow').onclick=openSettings;
+  document.querySelectorAll('#p-home [data-pid]').forEach(b=>b.onclick=()=>openDetail(b.dataset.pid));
+ 
  $('acctBtn').onclick=()=>window.cloudToggle&&cloudToggle();$('expBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(logs,null,1)],{type:'application/json'}));a.download='iowa-marks-logs.json';a.click();};
  $('pEdit').onclick=()=>{const n=prompt('Your name',profile.name);if(n&&n.trim()){profile.name=n.trim().slice(0,30);localStorage.setItem('profile',JSON.stringify(profile));buildHome();}};
  const go=()=>{const v=$('hq').value.trim();if(v)gotoQuery(v);};
@@ -382,7 +391,7 @@ $('swipe').onscroll=()=>setTab(Math.round($('swipe').scrollLeft/$('swipe').clien
 addEventListener('popstate',()=>closeDetail());
 
 function openSettings(){
- const th=[['grey','Grey Theme (AI Slop)','Default. Simple grey icons with small colored parts.'],['weird','Weird Theme (AI Slop)','The first version: bright colored shapes.']];
+ const th=[['grey','Grey Theme (AI Slop)','Default. Simple grey icons with small colored parts.'],['dark','Dark Theme (AI Slop)','Everything darker. Same grey icons.'],['weird','Weird Theme (AI Slop)','The first version: bright colored shapes.']];
  $('smodal').innerHTML=`<div class="msheet"><div class="mh"><span>Settings</span><button id="sX">Close</button></div><div class="sec">Theme</div>`+
  th.map(([k,n,d])=>`<label class="opt"><input type="radio" name="th" value="${k}" ${THEME===k?'checked':''}><div style="flex:1">${n}<small>${d}</small></div><div class="pv">${['benchmark','triangulation','reference','azimuth'].map(x=>`<img src="${icT(k,x)}">`).join('')}</div></label>`).join('')+`</div>`;
  $('smodal').classList.add('on');
