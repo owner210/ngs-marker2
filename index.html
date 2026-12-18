@@ -166,7 +166,7 @@ body.dark .mh button{color:#9ccc65}
   <button data-p="near"><i data-u="near"></i>Nearby</button>
  </div>
 </div>
-<div class="modal" id="mmodal"></div><div class="modal" id="fmodal"></div><div class="modal" id="smodal"></div>
+<div class="modal" id="mmodal"></div><div class="modal" id="fmodal"></div><div class="modal" id="smodal"></div><div class="modal" id="nmodal"></div>
 <div class="menu" id="menu"><div id="mF"><i data-u="filter"></i>Filter marker types</div><div id="mE"><i data-u="download"></i>Export my logs</div><div id="mI"><i data-u="upload"></i>Import logs</div><div id="mH"><i data-u="hide"></i>Hide logged marks: <b id="hv">off</b></div></div>
 <div id="detail"><div id="dbar"><button class="ib" id="dBack"><i data-u="back"></i></button><div class="ttl" id="dTtl"></div></div>
  <div id="tabs"><button class="on"><i data-u="info"></i>Details</button><button><i data-u="desc"></i>Description</button><button><i data-u="log"></i>Logbook</button></div>
@@ -335,7 +335,7 @@ function openSheet(pid){
  const o=pos?`${fmt(dist(pos.lat,pos.lng,la,lo))}`:'';
  $('sheet').innerHTML=`<div class="grab"></div><div class="row"><img class="t" src="${ic(p.category)}"><div style="flex:1"><h2>${esc(p.name)||p.pid}</h2>
  <div class="sub">${p.pid} · ${esc(p.markerText||CATS[p.category])}${o?' · '+o:''}</div></div></div>
- <div class="btns"><button class="btn d" id="sDet">${U('info')} Details</button><button class="btn" id="sFound">${U('check')} ${s==='found'?'Found (undo)':'Found'}</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}">${U('nav')} Navigate</a></div>`;
+ <div class="btns"><button class="btn d" id="sDet">${U('info')} Details</button><button class="btn" id="sFound">${U('check')} ${s==='found'?'Found (undo)':'Found'}</button><button class="btn" data-nav>${U('nav')} Navigate</button></div>`;
  $('sheet').classList.add('open');$('sDet').onclick=()=>openDetail(pid);
  $('sFound').onclick=()=>{if(st(pid)==='found')delete logs[pid];else logs[pid]={s:'found',t:Date.now(),note:(logs[pid]&&logs[pid].note)||''};save();openSheet(pid);draw();};
  let y0=null;const sh=$('sheet');sh.ontouchstart=e=>y0=e.touches[0].clientY;sh.ontouchend=e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>50)sh.classList.remove('open');y0=null;};
@@ -352,8 +352,13 @@ $('bLoc').onclick=()=>{locate(true);$('bLoc').classList.add('on');};
 map.on('locationfound',e=>{pos={lat:e.latlng.lat,lng:e.latlng.lng};
  if(!meMarker)meMarker=L.marker(e.latlng,{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]}),interactive:false,zIndexOffset:1000}).addTo(map);else meMarker.setLatLng(e.latlng);refreshArrow();});
 map.on('locationerror',()=>{$('chip').textContent='Location unavailable';$('chip').style.opacity=1;});
-function refreshArrow(){const a=$('dArrow');if(selected&&pos&&a&&$('detail').classList.contains('open')){const f=byPid.get(selected),[la,lo]=ll(f);
- a.innerHTML=arrowSVG(bearing(pos.lat,pos.lng,la,lo)-(heading||0))+`<div style="font-size:15px;margin-top:6px"><b>${fmt(dist(pos.lat,pos.lng,la,lo))}</b></div>`;}}
+function refreshArrow(){
+ const a=$('dArrow'),n=$('nArrow');
+ if(selected&&pos){const f=byPid.get(selected),[la,lo]=ll(f);
+  const html=arrowSVG(bearing(pos.lat,pos.lng,la,lo)-(heading||0))+`<div style="font-size:15px;margin-top:6px"><b>${fmt(dist(pos.lat,pos.lng,la,lo))}</b></div>`;
+  if(a&&$('detail').classList.contains('open'))a.innerHTML=html;
+  if(n&&$('nmodal').classList.contains('on'))n.innerHTML=html;}
+}
 
 /* ---------- detail page (swipeable tabs) ---------- */
 function openDetail(pid){
@@ -363,7 +368,7 @@ function openDetail(pid){
  $('t0').innerHTML=`<div style="display:flex;gap:16px;align-items:center;margin-bottom:12px"><img src="${ic(p.category)}" width="56" height="56"><div style="flex:1"><h2>${esc(p.name)||p.pid}</h2><div class="sub">${esc(CATS[p.category])}</div></div><div id="dArrow" style="text-align:center;width:70px"></div></div>
  ${kv('PID',p.pid)}${kv('County',p.county)}${kv('Marker',p.markerText)}${kv('Setting',p.setting)}${kv('Stamping',p.stamping)}
  ${kv('Position',ddm(la,'N','S')+'  '+ddm(lo,'E','W'))}${kv('Accuracy',p.scaled?'Approximate (scaled)':'Adjusted')}${(p.scaled||p.status)?'<div class="warnb">'+U('warn')+(p.status?'Possibly '+p.status:'Approximate (scaled) position')+'</div>':''}
- <div class="btns"><a class="btn d" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${la},${lo}">${U('nav')} Navigate</a>
+ <div class="btns"><button class="btn d" data-nav>${U('nav')} Navigate</button>
  <button class="btn" id="dMap">${U('pin')} Show on map</button><a class="btn" target="_blank" rel="noopener" href="https://www.ngs.noaa.gov/cgi-bin/ds_mark.prl?PidBox=${pid}">${U('doc')} NGS datasheet</a></div>`;
  $('t1').innerHTML=`<div class="desc">${esc(p.desc)||'No description available.'}</div>`;
  renderLog();
@@ -409,7 +414,7 @@ function openFilter(){
  <div class="sec">County</div><select id="fC"><option value="">All Iowa counties</option>${[...cs].sort().map(c=>`<option value="${esc(c)}" ${c===fCounty?'selected':''}>${esc(c.replace(/^IA\//,''))}</option>`).join('')}</select>
  <div class="sec">Marker types <a href="#" id="fA" style="float:right;color:#558b2f">${U('all')} All</a></div>
  ${Object.keys(CATS).filter(k=>counts[k]).map(k=>`<label class="o"><input type="checkbox" data-k="${k}" ${active.has(k)?'checked':''}><img src="${ic(k)}">${CATS[k]} (${counts[k]})</label>`).join('')}</div>`;
- $('fmodal').classList.add('on');
+ $('fmodal').classList.add('on');swipeClose($('fmodal'));
  $('fmodal').querySelectorAll('.chp').forEach(c=>c.onclick=()=>{fStatus=c.dataset.s;$('fmodal').querySelectorAll('.chp').forEach(x=>x.classList.toggle('on',x===c));applyF();});
  $('fC').onchange=e=>{fCounty=e.target.value;applyF();};
  $('fmodal').querySelectorAll('input[data-k]').forEach(i=>i.onchange=()=>{i.checked?active.add(i.dataset.k):active.delete(i.dataset.k);applyF();});
@@ -417,6 +422,27 @@ function openFilter(){
  $('fR').onclick=()=>{fStatus='all';fCounty='';hideDone=false;$('hv').textContent='off';Object.keys(CATS).forEach(k=>active.add(k));applyF();openFilter();};
  $('fD').onclick=()=>$('fmodal').classList.remove('on');
 }
+function swipeClose(modal){
+ const sh=modal.querySelector('.msheet');let y0=null,dy=0;
+ sh.addEventListener('touchstart',e=>{if(sh.scrollTop===0){y0=e.touches[0].clientY;dy=0;}},{passive:true});
+ sh.addEventListener('touchmove',e=>{if(y0===null)return;dy=e.touches[0].clientY-y0;if(dy>0){sh.style.animation='none';sh.style.transition='none';sh.style.transform='translateY('+dy+'px)';}},{passive:true});
+ sh.addEventListener('touchend',()=>{if(y0===null)return;sh.style.transition='transform .2s';if(dy>90){sh.style.transform='translateY(100%)';setTimeout(()=>modal.classList.remove('on'),180);}else sh.style.transform='';y0=null;});
+}
+function openNav(pid){
+ const f=byPid.get(pid),p=f.properties,[la,lo]=ll(f),c=la+','+lo;
+ const apps=[['Google Maps','https://www.google.com/maps/dir/?api=1&destination='+c],['Apple Maps','https://maps.apple.com/?daddr='+c],['Waze','https://waze.com/ul?ll='+c+'&navigate=yes']];
+ $('nmodal').innerHTML=`<div class="msheet"><div class="mh"><span>${esc(p.name)||p.pid}</span><button id="nX">Close</button></div>
+ <div id="nArrow" style="width:140px;margin:14px auto;text-align:center">Waiting for your location...</div>
+ <div class="sec">Open in another app</div>
+ <div class="btns" style="padding:0 16px">${apps.map(([n,u])=>`<a class="btn" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}<button class="btn" id="nOther">Other apps</button><button class="btn" id="nCopy">Copy coordinates</button></div></div>`;
+ $('nmodal').classList.add('on');swipeClose($('nmodal'));
+ $('nX').onclick=()=>$('nmodal').classList.remove('on');
+ $('nOther').onclick=()=>{if(/android/i.test(navigator.userAgent))location.href='geo:'+c+'?q='+c;else if(navigator.share)navigator.share({title:p.name||p.pid,url:'https://www.google.com/maps/search/?api=1&query='+c}).catch(()=>{});else alert('Use one of the apps above.');};
+ $('nCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(c);$('nCopy').textContent='Copied';};
+ if(!watching)locate(false);refreshArrow();
+}
+$('nmodal').onclick=e=>{if(e.target===$('nmodal'))$('nmodal').classList.remove('on');};
+document.addEventListener('click',e=>{if(e.target.closest('[data-nav]')&&selected)openNav(selected);});
 $('fmodal').onclick=e=>{if(e.target===$('fmodal'))$('fmodal').classList.remove('on');};
 $('bFilt').onclick=e=>{e.stopPropagation();openFilter();};
 fetch('data/marks.geojson').then(r=>r.json()).then(d=>{feats=d.features;feats.forEach(f=>byPid.set(f.properties.pid,f));
