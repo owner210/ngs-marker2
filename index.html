@@ -166,7 +166,7 @@ body.dark .mh button{color:#9ccc65}
   <button data-p="near"><i data-u="near"></i>Nearby</button>
  </div>
 </div>
-<div class="modal" id="mmodal"></div><div class="modal" id="fmodal"></div><div class="modal" id="smodal"></div><div class="modal" id="nmodal"></div>
+<div class="modal" id="mmodal"></div><div class="modal" id="fmodal"></div><div class="modal" id="smodal"></div><div class="modal" id="nmodal"></div><div class="modal" id="bmodal"></div>
 <div class="menu" id="menu"><div id="mF"><i data-u="filter"></i>Filter marker types</div><div id="mE"><i data-u="download"></i>Export my logs</div><div id="mI"><i data-u="upload"></i>Import logs</div><div id="mH"><i data-u="hide"></i>Hide logged marks: <b id="hv">off</b></div></div>
 <div id="detail"><div id="dbar"><button class="ib" id="dBack"><i data-u="back"></i></button><div class="ttl" id="dTtl"></div></div>
  <div id="tabs"><button class="on"><i data-u="info"></i>Details</button><button><i data-u="desc"></i>Description</button><button><i data-u="log"></i>Logbook</button></div>
@@ -228,6 +228,7 @@ $('mI').onclick=()=>{const i=document.createElement('input');i.type='file';i.onc
 let profile=JSON.parse(localStorage.getItem('profile')||'null');
 if(!profile){profile={name:'Surveyor',since:Date.now()};localStorage.setItem('profile',JSON.stringify(profile));}
 function buildHome(){
+ const BD=computeBadges();
  const L_=Object.entries(logs).filter(([k])=>byPid.has(k));
  const found=L_.filter(([,l])=>l.s==='found'),dnf=L_.filter(([,l])=>l.s==='dnf');
  const counties=new Set(found.map(([k])=>byPid.get(k).properties.county));
@@ -237,13 +238,14 @@ function buildHome(){
  $('p-home').innerHTML=`<div class="prof"><div class="av">${profile.name==='Surveyor'?U('person'):esc((profile.name||'?')[0].toUpperCase())}</div><div><h2>${esc(profile.name)}</h2><div class="sub">Member since ${new Date(profile.since).toLocaleDateString()}</div><div class="sub">${window.cloudUser?'Synced: '+esc(window.cloudUser.email||''):'Saved on this device'}</div></div><button id="pEdit">${U('edit')} Edit</button></div>
  <div class="stats"><div>${U('check')}<b>${found.length}</b><span>Found</span></div><div>${U('x')}<b>${dnf.length}</b><span>Not found</span></div><div>${U('county')}<b>${counties.size}</b><span>Counties</span></div></div>
  <div style="padding:0 16px 14px"><div class="sbox" style="margin:0"><input id="hq" placeholder="PID, name or lat,lon"><button id="hgo">${U('search')}</button></div></div>
+ <div class="card" id="badgeBtn" style="cursor:pointer;display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Badges &amp; achievements</b><div class="sub">${BD.earned} of ${BD.total} earned. Tap to see progress.</div></div><div style="display:flex;gap:2px">${BD.list.filter(b=>b.done).slice(-3).map(b=>badgeSVG(b).replace('width="44" height="44"','width="30" height="30"')).join('')}</div></div>
  <div class="card"><h3>Progress by type</h3>${Object.keys(tot).map(k=>`<div class="pr"><img src="${ic(k)}"><span style="width:110px">${CATS[k]}</span><div class="bar"><i style="width:${(fnd[k]||0)/tot[k]*100}%"></i></div><em>${fnd[k]||0} / ${tot[k]}</em></div>`).join('')||'<div class="sub">No data loaded.</div>'}</div>
  <div class="card"><h3>Recent logs</h3>${recent.length?recent.map(([k,l])=>`<div class="pr" style="cursor:pointer" data-pid="${k}"><img src="${ic(byPid.get(k).properties.category)}"><span style="flex:1">${esc(byPid.get(k).properties.name||k)}</span><em style="min-width:90px">${l.s==='found'?U('check'):U('x')} ${new Date(l.t).toLocaleDateString()}</em></div>`).join(''):'<div class="sub">Nothing yet. Open a marker and tap Found.</div>'}</div>
  <div class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Account</b><div class="sub">${window.cloudUser?'Signed in. Logs sync to your account.':'Sign in to back up and sync your logs.'}</div></div><button class="btn" id="acctBtn">${window.cloudUser?'Sign out':'Sign in with Google'}</button><button class="btn" id="expBtn">Export</button></div>
  <div class="info" style="padding:0 16px 20px;margin:0"><b>${feats.length.toLocaleString()}</b> markers loaded · Location: ${pos?ddm(pos.lat,'N','S')+' '+ddm(pos.lng,'E','W'):'not acquired'}<br>Data: NOAA National Geodetic Survey</div>`;
   document.querySelectorAll('#p-home [data-pid]').forEach(b=>b.onclick=()=>openDetail(b.dataset.pid));
  
- $('acctBtn').onclick=()=>window.cloudToggle&&cloudToggle();$('expBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(logs,null,1)],{type:'application/json'}));a.download='iowa-marks-logs.json';a.click();};
+ $('acctBtn').onclick=()=>window.cloudToggle&&cloudToggle();$('badgeBtn').onclick=openBadges;$('expBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(logs,null,1)],{type:'application/json'}));a.download='iowa-marks-logs.json';a.click();};
  $('pEdit').onclick=()=>{const n=prompt('Your name',profile.name);if(n&&n.trim()){profile.name=n.trim().slice(0,30);localStorage.setItem('profile',JSON.stringify(profile));buildHome();}};
  const go=()=>{const v=$('hq').value.trim();if(v)gotoQuery(v);};
  $('hgo').onclick=go;$('hq').onkeydown=e=>{if(e.key==='Enter')go();};
@@ -422,6 +424,36 @@ function openFilter(){
  $('fR').onclick=()=>{fStatus='all';fCounty='';hideDone=false;$('hv').textContent='off';Object.keys(CATS).forEach(k=>active.add(k));applyF();openFilter();};
  $('fD').onclick=()=>$('fmodal').classList.remove('on');
 }
+let grants=JSON.parse(localStorage.getItem('grants')||'{}');
+function computeBadges(){
+ const F=Object.entries(logs).filter(([k,l])=>byPid.has(k)&&l.s==='found');
+ const nf=Object.entries(logs).filter(([k,l])=>byPid.has(k)&&l.s==='dnf').length;
+ const counties=new Set(F.map(([k])=>byPid.get(k).properties.county).filter(Boolean));
+ const cat={};F.forEach(([k])=>{const c=byPid.get(k).properties.category;cat[c]=(cat[c]||0)+1;});
+ const days=[...new Set(F.map(([,l])=>Math.floor(((l.t||0)-new Date(l.t||0).getTimezoneOffset()*60000)/864e5)))].sort((a,b)=>a-b);
+ let streak=0,run=0;days.forEach((d,i)=>{run=i&&d===days[i-1]+1?run+1:1;if(run>streak)streak=run;});
+ const types=[...new Set(feats.map(f=>f.properties.category))].filter(c=>c!=='other'&&c!=='unknown');
+ const B=[];
+ const add=(g,id,name,desc,cur,goal,tier,txt)=>B.push({g,id,name,desc,cur:Math.min(cur,goal),goal,tier,txt,done:cur>=goal});
+ [[1,'First Recovery'],[10,'Getting Started'],[50,'Mark Hunter'],[100,'Century'],[500,'Survey Legend']].forEach(([n,t],i)=>add('Milestones','m'+n,t,'Find '+n+' mark'+(n>1?'s':''),F.length,n,i,n));
+ [[5,'County Explorer'],[25,'Quarter of Iowa'],[50,'Half of Iowa'],[99,'All 99 Counties']].forEach(([n,t],i)=>add('Counties','c'+n,t,'Find marks in '+n+' counties',counties.size,n,i,n));
+ types.forEach(c=>add('Mark types','t'+c,'First '+CATS[c],'Find a '+CATS[c].toLowerCase(),cat[c]||0,1,1,'1'));
+ add('Mark types','tall','One of Each','Find every type ('+types.length+')',types.filter(c=>cat[c]).length,types.length||1,3,'★');
+ [[3,'Three in a Row'],[7,'Week Streak']].forEach(([n,t],i)=>add('Streaks','s'+n,t,'Find marks on '+n+' days in a row',streak,n,i+1,n));
+ [[1,'Not Found Report'],[10,'Persistent']].forEach(([n,t],i)=>add('Not found','n'+n,t,'Report '+n+' mark'+(n>1?'s':'')+' as not found',nf,n,i,n));
+ const beta=!!grants.beta;
+ B.push({g:'Special',id:'beta',name:'Beta Tester',desc:'Made an account during the beta',cur:beta?1:0,goal:1,tier:4,txt:'β',done:beta});
+ return {list:B,earned:B.filter(b=>b.done).length,total:B.length};
+}
+const TIER=['#a1683a','#9ea5ab','#d4af37','#3aa6a0','#8e5bd0'];
+function badgeSVG(b){const c=b.done?TIER[b.tier]:'#9a9a9a',i=b.done?'#f1ecd9':'#d8d8d8';
+ return `<svg viewBox="0 0 48 48" width="44" height="44" style="flex:none;${b.done?'':'opacity:.55'}"><circle cx="24" cy="24" r="22" fill="${c}"/><circle cx="24" cy="24" r="17" fill="${i}" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><text x="24" y="29.5" text-anchor="middle" font-size="${String(b.txt).length>2?13:16}" font-weight="700" fill="#424242" font-family="Roboto,Arial,sans-serif">${b.txt}</text></svg>`;}
+function openBadges(){
+ const D=computeBadges();let g='';
+ $('bmodal').innerHTML=`<div class="msheet"><div class="mh"><span>Badges · ${D.earned}/${D.total}</span><button id="bX">Close</button></div>`+D.list.map(b=>(b.g!==g?(g=b.g,`<div class="sec">${g}</div>`):'')+`<div class="pr" style="gap:12px;margin:10px 16px">${badgeSVG(b)}<div style="flex:1;min-width:0"><b>${esc(b.name)}</b><div class="sub">${esc(b.desc)}</div><div class="bar" style="margin-top:6px"><i style="width:${b.cur/b.goal*100}%"></i></div></div><em>${b.cur} / ${b.goal}</em></div>`).join('')+`</div>`;
+ $('bmodal').classList.add('on');swipeClose($('bmodal'));$('bX').onclick=()=>$('bmodal').classList.remove('on');
+}
+$('bmodal').onclick=e=>{if(e.target===$('bmodal'))$('bmodal').classList.remove('on');};
 function swipeClose(modal){
  const sh=modal.querySelector('.msheet');let y0=null,dy=0;
  sh.addEventListener('touchstart',e=>{if(sh.scrollTop===0){y0=e.touches[0].clientY;dy=0;}},{passive:true});
@@ -457,13 +489,16 @@ import{getFirestore,doc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/13
 const app=initializeApp({apiKey:"AIzaSyCI3hwlwRNiptEHYX2hlPlmH0BC-L07Xvg",authDomain:"marks-50332.firebaseapp.com",projectId:"marks-50332",storageBucket:"marks-50332.firebasestorage.app",messagingSenderId:"126433025602",appId:"1:126433025602:web:160adcf1b0aff322b9d7db"});
 const auth=getAuth(app),db=getFirestore(app);
 const ref=u=>doc(db,'users',u.uid,'private','logs');
+const BETA_OPEN=true; // set to false to stop giving the Beta Tester badge to new accounts
 let timer=null;
-window.cloudPush=()=>{const u=auth.currentUser;if(!u)return;clearTimeout(timer);timer=setTimeout(()=>setDoc(ref(u),{logs:JSON.stringify(logs),updated:Date.now()}).catch(e=>console.error('sync failed',e)),1500);};
+window.cloudPush=()=>{const u=auth.currentUser;if(!u)return;clearTimeout(timer);timer=setTimeout(()=>setDoc(ref(u),{logs:JSON.stringify(logs),granted:grants,updated:Date.now()}).catch(e=>console.error('sync failed',e)),1500);};
 window.cloudToggle=()=>{if(auth.currentUser)signOut(auth);else signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert('Sign-in failed: '+e.code));};
 onAuthStateChanged(auth,async u=>{
  window.cloudUser=u||null;
- if(u){try{const s=await getDoc(ref(u));if(s.exists()){const r=JSON.parse(s.data().logs||'{}');for(const k in r){if(!logs[k]||(r[k].t||0)>(logs[k].t||0))logs[k]=r[k];}}
-  localStorage.setItem('logs',JSON.stringify(logs));cloudPush();}catch(e){console.error('load failed',e);}}
+ if(u){try{const s=await getDoc(ref(u));if(s.exists()){const r=JSON.parse(s.data().logs||'{}');for(const k in r){if(!logs[k]||(r[k].t||0)>(logs[k].t||0))logs[k]=r[k];}
+  const g=s.data().granted||{};for(const k in g){if(!grants[k]||g[k]<grants[k])grants[k]=g[k];}}
+  if(BETA_OPEN&&!grants.beta)grants.beta=Date.now();
+  localStorage.setItem('grants',JSON.stringify(grants));localStorage.setItem('logs',JSON.stringify(logs));cloudPush();}catch(e){console.error('load failed',e);}}
  if(typeof buildHome==='function'&&feats.length)buildHome();
  if(typeof draw==='function')try{draw();}catch(e){}
 });
