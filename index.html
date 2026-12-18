@@ -177,7 +177,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 let feats=[],byPid=new Map(),active=new Set(Object.keys(CATS)),hideDone=false;
 let logs=JSON.parse(localStorage.getItem('logs')||'{}');
 let pos=null,heading=null,selected=null,cur='home';
-const save=()=>localStorage.setItem('logs',JSON.stringify(logs));
+const save=()=>{localStorage.setItem('logs',JSON.stringify(logs));if(window.cloudPush)cloudPush();};
 const st=pid=>logs[pid]&&logs[pid].s||'';
 const rad=x=>x*Math.PI/180;
 function dist(a,b,c,d){const R=6371000,dl=rad(c-a),dn=rad(d-b);const x=Math.sin(dl/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
@@ -220,11 +220,12 @@ function buildHome(){
  const tot={},fnd={};feats.forEach(f=>tot[f.properties.category]=(tot[f.properties.category]||0)+1);
  found.forEach(([k])=>{const c=byPid.get(k).properties.category;fnd[c]=(fnd[c]||0)+1;});
  const recent=L_.sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,5);
- $('p-home').innerHTML=`<div class="prof"><div class="av">${profile.name==='Surveyor'?U('person'):esc((profile.name||'?')[0].toUpperCase())}</div><div><h2>${esc(profile.name)}</h2><div class="sub">Member since ${new Date(profile.since).toLocaleDateString()}</div><div class="sub">Saved on this device</div></div><button id="pEdit">${U('edit')} Edit</button><button id="pSet" title="Settings" style="margin-left:6px">${U('gear')}</button></div>
+ $('p-home').innerHTML=`<div class="prof"><div class="av">${profile.name==='Surveyor'?U('person'):esc((profile.name||'?')[0].toUpperCase())}</div><div><h2>${esc(profile.name)}</h2><div class="sub">Member since ${new Date(profile.since).toLocaleDateString()}</div><div class="sub">${window.cloudUser?'Synced: '+esc(window.cloudUser.email||''):'Saved on this device'}</div></div><button id="pEdit">${U('edit')} Edit</button><button id="pSet" title="Settings" style="margin-left:6px">${U('gear')}</button></div>
  <div class="stats"><div>${U('check')}<b>${found.length}</b><span>Found</span></div><div>${U('x')}<b>${dnf.length}</b><span>Not found</span></div><div>${U('county')}<b>${counties.size}</b><span>Counties</span></div></div>
  <div style="padding:0 16px 14px"><div class="sbox" style="margin:0"><input id="hq" placeholder="PID, name or lat,lon"><button id="hgo">${U('search')}</button></div></div>
  <div class="card"><h3>Progress by type</h3>${Object.keys(tot).map(k=>`<div class="pr"><img src="${ic(k)}"><span style="width:110px">${CATS[k]}</span><div class="bar"><i style="width:${(fnd[k]||0)/tot[k]*100}%"></i></div><em>${fnd[k]||0} / ${tot[k]}</em></div>`).join('')||'<div class="sub">No data loaded.</div>'}</div>
  <div class="card"><h3>Recent logs</h3>${recent.length?recent.map(([k,l])=>`<div class="pr" style="cursor:pointer" data-pid="${k}"><img src="${ic(byPid.get(k).properties.category)}"><span style="flex:1">${esc(byPid.get(k).properties.name||k)}</span><em style="min-width:90px">${l.s==='found'?U('check'):U('x')} ${new Date(l.t).toLocaleDateString()}</em></div>`).join(''):'<div class="sub">Nothing yet. Open a marker and tap Found.</div>'}</div>
+ <div class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Account</b><div class="sub">${window.cloudUser?'Signed in. Logs sync to your account.':'Sign in to back up and sync your logs.'}</div></div><button class="btn" id="acctBtn">${window.cloudUser?'Sign out':'Sign in with Google'}</button><button class="btn" id="expBtn">Export</button></div>
  <div class="card" id="setRow" style="cursor:pointer;display:flex;align-items:center;gap:12px">${U('gear')}<div style="flex:1"><b>Settings</b><div class="sub">Theme: ${THEME==='weird'?'Weird Theme':'Grey Theme'} (AI Slop)</div></div></div>
  <div class="grid" style="padding:0 16px 16px">
   <button class="tile" data-g="map">${U('map')}Map</button><button class="tile" data-g="near">${U('near')}Nearby</button>
@@ -233,6 +234,7 @@ function buildHome(){
  document.querySelectorAll('#p-home [data-g]').forEach(b=>b.onclick=()=>show(b.dataset.g));
  document.querySelectorAll('#p-home [data-pid]').forEach(b=>b.onclick=()=>openDetail(b.dataset.pid));
  $('pSet').onclick=openSettings;$('setRow').onclick=openSettings;
+ $('acctBtn').onclick=()=>window.cloudToggle&&cloudToggle();$('expBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(logs,null,1)],{type:'application/json'}));a.download='iowa-marks-logs.json';a.click();};
  $('pEdit').onclick=()=>{const n=prompt('Your name',profile.name);if(n&&n.trim()){profile.name=n.trim().slice(0,30);localStorage.setItem('profile',JSON.stringify(profile));buildHome();}};
  const go=()=>{const v=$('hq').value.trim();if(v)gotoQuery(v);};
  $('hgo').onclick=go;$('hq').onkeydown=e=>{if(e.key==='Enter')go();};
@@ -413,4 +415,22 @@ fetch('data/marks.geojson').then(r=>r.json()).then(d=>{feats=d.features;feats.fo
 buildHome();
 document.querySelectorAll('[data-u]').forEach(e=>e.outerHTML=U(e.dataset.u));
 const fav=document.createElement('link');fav.rel='icon';fav.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#424242"/><path d="M6 9h15l2 2 2 3-1.5 3 1.5 2-2 4-2 2H6z" fill="#b7bcc2" stroke="#6b7177" stroke-width="1.5"/><circle cx="24" cy="14" r="2.4" fill="#8bc34a"/></svg>');document.head.appendChild(fav);
-</script></body></html>
+</script><script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{getFirestore,doc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyCI3hwlwRNiptEHYX2hlPlmH0BC-L07Xvg",authDomain:"marks-50332.firebaseapp.com",projectId:"marks-50332",storageBucket:"marks-50332.firebasestorage.app",messagingSenderId:"126433025602",appId:"1:126433025602:web:160adcf1b0aff322b9d7db"});
+const auth=getAuth(app),db=getFirestore(app);
+const ref=u=>doc(db,'users',u.uid,'private','logs');
+let timer=null;
+window.cloudPush=()=>{const u=auth.currentUser;if(!u)return;clearTimeout(timer);timer=setTimeout(()=>setDoc(ref(u),{logs:JSON.stringify(logs),updated:Date.now()}).catch(e=>console.error('sync failed',e)),1500);};
+window.cloudToggle=()=>{if(auth.currentUser)signOut(auth);else signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert('Sign-in failed: '+e.code));};
+onAuthStateChanged(auth,async u=>{
+ window.cloudUser=u||null;
+ if(u){try{const s=await getDoc(ref(u));if(s.exists()){const r=JSON.parse(s.data().logs||'{}');for(const k in r){if(!logs[k]||(r[k].t||0)>(logs[k].t||0))logs[k]=r[k];}}
+  localStorage.setItem('logs',JSON.stringify(logs));cloudPush();}catch(e){console.error('load failed',e);}}
+ if(typeof buildHome==='function'&&feats.length)buildHome();
+ if(typeof draw==='function')try{draw();}catch(e){}
+});
+</script>
+</body></html>
