@@ -1,4 +1,4 @@
-const CACHE='temporary-v1';
+const CACHE='temporary-v2';
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./data/marks.geojson',
  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css','https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 
