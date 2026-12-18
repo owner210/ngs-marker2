@@ -1,0 +1,21 @@
+/* Add this file to your project and link it from index.html. */
+/* ---- Topographic Atlas theme: custom BHunt visual system ---- */
+body.topo{--bar:#14283b;--bar2:#0d1d2c;--acc:#e7a84b;--bg:#eaf0f3;--txt:#172b3b;background:#eaf0f3;color:#172b3b}
+body.topo .sheet,body.topo .item,body.topo .sbox,body.topo .stats,body.topo .card,body.topo .log,body.topo .menu,body.topo .msheet,body.topo .mh,body.topo .chp,body.topo .flt label,body.topo .tile,body.topo .fld,body.topo textarea,body.topo select{background:#f8fbfc;color:#172b3b}
+body.topo .page{background-color:#eaf0f3;background-image:radial-gradient(ellipse at 15% 15%,transparent 0 32px,rgba(34,91,119,.055) 33px 34px,transparent 35px 58px,rgba(34,91,119,.045) 59px 60px,transparent 61px),radial-gradient(ellipse at 80% 75%,transparent 0 42px,rgba(34,91,119,.05) 43px 44px,transparent 45px 72px,rgba(34,91,119,.04) 73px 74px,transparent 75px)}
+body.topo .sbox input{background:transparent;color:inherit}
+body.topo .btn{background:#dce7ed;color:#172b3b}body.topo .btn.d{background:#14283b;color:#fff}body.topo .btn.g{background:#287b76;color:#fff}body.topo .btn.r{background:#b94b45;color:#fff}
+body.topo .item,body.topo .kv,body.topo .mh,body.topo .opt,body.topo .flt label{border-color:#d4e0e6}
+body.topo .item:active,body.topo .menu div:active{background:#e5eef2}
+body.topo .sub,body.topo .stats span,body.topo .info,body.topo .card h3,body.topo .kv b,body.topo .empty,body.topo .sec,body.topo .sech,body.topo .opt small,body.topo .pr em,body.topo .item .d{color:#647b89}
+body.topo textarea,body.topo select,body.topo .fld{border-color:#b9cbd5}
+body.topo .chp{border-color:#b9cbd5}body.topo .chp.on{background:#287b76;border-color:#287b76;color:#fff}
+body.topo .mh button{color:#287b76}body.topo .grab{background:#b9cbd5}
+body.topo .ib{color:#f4f7f8}body.topo .tile .ui,body.topo .stats .ui,body.topo .menu .ui{color:#287b76}body.topo .empty .ui{color:#9aadb8}
+body.topo .pr .bar{background:#d4e0e6}body.topo .pr .bar i{background:#287b76}body.topo .warnb{background:#fff0d7}
+body.topo .fab.on{background:var(--acc);color:#14283b}body.topo .chip{background:rgba(20,40,59,.93)}
+body.topo .btn,body.topo .tile,body.topo .card,body.topo .sbox,body.topo .stats,body.topo .log,body.topo .menu,body.topo .chp,body.topo select,body.topo textarea,body.topo .fld,body.topo .prof button,body.topo .warnb,body.topo .swc{border-radius:7px !important}
+body.topo .sheet,body.topo .msheet,body.topo .mh{border-radius:12px 12px 0 0 !important}
+@media(min-width:800px){body.topo .sheet{border-radius:12px !important}body.topo .msheet{border-radius:10px !important}body.topo .mh{border-radius:10px 10px 0 0 !important}}
+body.topo .ib,body.topo .fab,body.topo .av,body.topo .me,body.topo .dot,body.topo .mk .b{border-radius:7px !important}
+body.topo .pr .bar,body.topo .pr .bar i{border-radius:3px !important}
