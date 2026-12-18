@@ -3,7 +3,7 @@
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#424242"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Survey Marker Finder</title>
+<title>BHunt · Iowa Survey Markers</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bar:#424242;--bar2:#303030;--acc:#8bc34a;--bg:#fafafa;--txt:#212121}
@@ -48,6 +48,14 @@ h2{margin:0;font-size:18px}.sub{color:#666;font-size:13px}
 .item .d svg{width:26px;height:26px;display:block;margin:0 auto 2px}
 .mk{position:relative}.mk .b{position:absolute;right:-4px;top:-4px;width:14px;height:14px;border-radius:50%;font-size:10px;color:#fff;text-align:center;line-height:14px}
 .me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.25)}
+/* compact marker legend and profile badge strip */
+.legend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;padding:8px 14px 14px}
+.legend-item{display:flex;align-items:center;gap:7px;min-width:0;font-size:12px;padding:4px 2px}
+.legend-item img{width:25px;height:25px;flex:none}.legend-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge-strip{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:8px 12px 14px}
+.badge-mini{display:flex;flex-direction:column;align-items:center;gap:3px;width:58px;text-align:center;font-size:10px;color:#555}
+.badge-mini svg{width:38px;height:38px}.type-help{font-size:12px;color:#777;line-height:1.35;margin:0 0 7px 0}
+.friends-row{display:flex;gap:10px;overflow-x:auto;padding:10px 14px}.friend-chip{flex:none;width:76px;text-align:center;font-size:11px;cursor:pointer}.friend-chip .av{margin:0 auto 5px;width:48px;height:48px;font-size:20px}
 /* home */
 .home{padding:16px;display:flex;flex-direction:column;min-height:100%}
 .sbox{display:flex;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.3);overflow:hidden;margin-bottom:16px}
@@ -180,9 +188,30 @@ body.field .sheet,body.field .msheet,body.field .mh{border-radius:16px 16px 0 0 
 @media(min-width:800px){body.field .sheet{border-radius:14px !important}body.field .msheet{border-radius:12px !important}body.field .mh{border-radius:12px 12px 0 0 !important}}
 body.field .ib,body.field .fab,body.field .av,body.field .me,body.field .dot,body.field .mk .b,body.field .sw,body.field .pr .bar,body.field .pr .bar i{border-radius:50% !important}
 body.field .pr .bar,body.field .pr .bar i{border-radius:4px !important}
+
+/* ---- Topographic Atlas theme: custom BHunt visual system ---- */
+body.topo{--bar:#14283b;--bar2:#0d1d2c;--acc:#e7a84b;--bg:#eaf0f3;--txt:#172b3b;background:#eaf0f3;color:#172b3b}
+body.topo .sheet,body.topo .item,body.topo .sbox,body.topo .stats,body.topo .card,body.topo .log,body.topo .menu,body.topo .msheet,body.topo .mh,body.topo .chp,body.topo .flt label,body.topo .tile,body.topo .fld,body.topo textarea,body.topo select{background:#f8fbfc;color:#172b3b}
+body.topo .page{background-color:#eaf0f3;background-image:radial-gradient(ellipse at 15% 15%,transparent 0 32px,rgba(34,91,119,.055) 33px 34px,transparent 35px 58px,rgba(34,91,119,.045) 59px 60px,transparent 61px),radial-gradient(ellipse at 80% 75%,transparent 0 42px,rgba(34,91,119,.05) 43px 44px,transparent 45px 72px,rgba(34,91,119,.04) 73px 74px,transparent 75px)}
+body.topo .sbox input{background:transparent;color:inherit}
+body.topo .btn{background:#dce7ed;color:#172b3b}body.topo .btn.d{background:#14283b;color:#fff}body.topo .btn.g{background:#287b76;color:#fff}body.topo .btn.r{background:#b94b45;color:#fff}
+body.topo .item,body.topo .kv,body.topo .mh,body.topo .opt,body.topo .flt label{border-color:#d4e0e6}
+body.topo .item:active,body.topo .menu div:active{background:#e5eef2}
+body.topo .sub,body.topo .stats span,body.topo .info,body.topo .card h3,body.topo .kv b,body.topo .empty,body.topo .sec,body.topo .sech,body.topo .opt small,body.topo .pr em,body.topo .item .d{color:#647b89}
+body.topo textarea,body.topo select,body.topo .fld{border-color:#b9cbd5}
+body.topo .chp{border-color:#b9cbd5}body.topo .chp.on{background:#287b76;border-color:#287b76;color:#fff}
+body.topo .mh button{color:#287b76}body.topo .grab{background:#b9cbd5}
+body.topo .ib{color:#f4f7f8}body.topo .tile .ui,body.topo .stats .ui,body.topo .menu .ui{color:#287b76}body.topo .empty .ui{color:#9aadb8}
+body.topo .pr .bar{background:#d4e0e6}body.topo .pr .bar i{background:#287b76}body.topo .warnb{background:#fff0d7}
+body.topo .fab.on{background:var(--acc);color:#14283b}body.topo .chip{background:rgba(20,40,59,.93)}
+body.topo .btn,body.topo .tile,body.topo .card,body.topo .sbox,body.topo .stats,body.topo .log,body.topo .menu,body.topo .chp,body.topo select,body.topo textarea,body.topo .fld,body.topo .prof button,body.topo .warnb,body.topo .swc{border-radius:7px !important}
+body.topo .sheet,body.topo .msheet,body.topo .mh{border-radius:12px 12px 0 0 !important}
+@media(min-width:800px){body.topo .sheet{border-radius:12px !important}body.topo .msheet{border-radius:10px !important}body.topo .mh{border-radius:10px 10px 0 0 !important}}
+body.topo .ib,body.topo .fab,body.topo .av,body.topo .me,body.topo .dot,body.topo .mk .b{border-radius:7px !important}
+body.topo .pr .bar,body.topo .pr .bar i{border-radius:3px !important}
 </style></head><body>
 <div id="app">
- <div id="appbar" class="pg-home"><div class="brand"><div class="logo" id="appLogo" role="button" tabindex="0" aria-label="Home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="#b8923a" stroke="#7e5e19" stroke-width="3"/><circle cx="50" cy="50" r="28.5" fill="#d9b968" stroke="#8b6a22" stroke-width="1.5"/><path d="M50 33.5L35.5 64h29z" fill="#6b5a2a" stroke="#6b5a2a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4.4" fill="#8bc34a" stroke="#f0ebd7" stroke-width="1.3"/></svg></div><div style="min-width:0"><div class="t1" id="appT">Temporary</div><div class="t2" id="sub">Iowa Survey Markers</div></div></div>
+ <div id="appbar" class="pg-home"><div class="brand"><div class="logo" id="appLogo" role="button" tabindex="0" aria-label="Home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="#b8923a" stroke="#7e5e19" stroke-width="3"/><circle cx="50" cy="50" r="28.5" fill="#d9b968" stroke="#8b6a22" stroke-width="1.5"/><path d="M50 33.5L35.5 64h29z" fill="#6b5a2a" stroke="#6b5a2a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4.4" fill="#8bc34a" stroke="#f0ebd7" stroke-width="1.3"/></svg></div><div style="min-width:0"><div class="t1" id="appT">BHunt</div><div class="t2" id="sub">Iowa Survey Markers</div></div></div>
   <button class="ib homeOnly" id="bGear" title="Settings" aria-label="Settings"><i data-u="gear"></i></button><button class="ib mapOnly" id="bMaps" title="Switch map" aria-label="Switch map"><i data-u="layers"></i></button><button class="ib mapOnly" id="bFilt" title="Filter" aria-label="Filter"><i data-u="filter"></i><i class="dot" id="fdot"></i></button><button class="ib mapOnly" id="bMenu" aria-label="More options"><i data-u="menu"></i></button></div>
  <div id="pages">
   <div class="page on" id="p-home"></div>
@@ -203,27 +232,44 @@ body.field .pr .bar,body.field .pr .bar i{border-radius:4px !important}
  </div>
 </div>
 <div class="modal" id="mmodal"></div><div class="modal" id="fmodal"></div><div class="modal" id="smodal"></div><div class="modal" id="nmodal"></div><div class="modal" id="bmodal"></div><div class="modal" id="pmodal"></div><div class="modal" id="pfmodal"></div>
-<div class="menu" id="menu"><div id="mF"><i data-u="filter"></i>Filter marker types</div><div id="mE"><i data-u="download"></i>Export my logs</div><div id="mI"><i data-u="upload"></i>Import logs</div><div id="mH"><i data-u="hide"></i>Hide logged marks: <b id="hv">off</b></div></div>
+<div class="menu" id="menu"><div id="mF"><i data-u="filter"></i>Filter marker types</div><div id="mLegend">Marker icons &amp; types</div><div id="mE"><i data-u="download"></i>Export my logs</div><div id="mI"><i data-u="upload"></i>Import logs</div><div id="mH"><i data-u="hide"></i>Hide logged marks: <b id="hv">off</b></div></div>
 <div id="detail"><div id="dbar"><button class="ib" id="dBack" aria-label="Back"><i data-u="back"></i></button><div class="logo dlogo" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="#b8923a" stroke="#7e5e19" stroke-width="3"/><circle cx="50" cy="50" r="28.5" fill="#d9b968" stroke="#8b6a22" stroke-width="1.5"/><path d="M50 33.5L35.5 64h29z" fill="#6b5a2a" stroke="#6b5a2a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4.4" fill="#8bc34a" stroke="#f0ebd7" stroke-width="1.3"/></svg></div><div class="ttl" id="dTtl"></div></div>
  <div id="tabs"><button class="on"><i data-u="info"></i>Details</button><button><i data-u="desc"></i>Description</button><button><i data-u="log"></i>Logbook</button></div>
  <div id="swipe"><div id="t0"></div><div id="t1"></div><div id="t2"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const CATS={benchmark:"Bench mark",triangulation:"Triangulation station",horizontal:"Horizontal control",reference:"Reference mark",azimuth:"Azimuth mark",tidal:"Tidal station",boundary:"Boundary marker",traverse:"Traverse station",rod:"Rod / pipe",other:"Other",unknown:"Unknown"};
+const TYPE_INFO={benchmark:'A permanent survey point with a published elevation.',triangulation:'A station used in triangulation networks to establish precise positions.',horizontal:'A control point with published horizontal coordinates.',reference:'A nearby mark used to help identify or recover another survey mark.',azimuth:'A mark used to establish a direction or bearing from a station.',tidal:'A control station used for tide and water-level measurements.',boundary:'A marker associated with a property or jurisdiction boundary.',traverse:'A point in a connected survey traverse.',rod:'A rod, pipe, or similar monument used as a survey mark.',other:'A marker that does not fit the standard categories.',unknown:'The available data does not identify this marker type.'};
 const COLORS={benchmark:"#1e88e5",triangulation:"#e53935",horizontal:"#8e24aa",reference:"#fb8c00",azimuth:"#00897b",tidal:"#00acc1",boundary:"#6d4c41",traverse:"#7cb342",rod:"#546e7a",other:"#757575",unknown:"#9e9e9e"};
 const $=id=>document.getElementById(id);
 const MK={"benchmark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#b7bcc2\" stroke=\"#6b7177\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"16\" r=\"6\" fill=\"#e3e6e9\" stroke=\"#6b7177\" stroke-width=\"1.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.6\" fill=\"#1e88e5\"/></svg>", "triangulation": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><path d=\"M16 4L29 27H3z\" fill=\"#b7bcc2\" stroke=\"#6b7177\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"20\" r=\"3\" fill=\"#e53935\"/></svg>", "horizontal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#b7bcc2\" stroke=\"#6b7177\" stroke-width=\"2\"/><path d=\"M16 6v20M6 16h20\" stroke=\"#6b7177\" stroke-width=\"1.5\"/><circle cx=\"16\" cy=\"16\" r=\"3.2\" fill=\"#8e24aa\" stroke=\"#e3e6e9\" stroke-width=\"1.5\"/></svg>", "reference": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" rx=\"3\" fill=\"#b7bcc2\" stroke=\"#6b7177\" stroke-width=\"2\"/><path d=\"M16 10l6 11H10z\" fill=\"#fb8c00\"/></svg>", "azimuth": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#b7bcc2\" stroke=\"#6b7177\" stroke-width=\"2\"/><path d=\"M16 23V10M11 14l5-6 5 6\" fill=\"none\" stroke=\"#00897b\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "tidal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#b7bcc2\" stroke=\"#6b7177\" stroke-width=\"2\"/><path d=\"M7 13.5q2.25-3 4.5 0t4.5 0t4.5 0t4.5 0M7 19.5q2.25-3 4.5 0t4.5 0t4.5 0t4.5 0\" fill=\"none\" stroke=\"#00acc1\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "boundary": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"9\" y=\"5\" width=\"14\" height=\"22\" rx=\"2\" fill=\"#b7bcc2\" stroke=\"#6b7177\" stroke-width=\"2\"/><path d=\"M9 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4H9z\" fill=\"#6d4c41\"/></svg>", "traverse": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><path d=\"M16 3l13 13-13 13L3 16z\" fill=\"#b7bcc2\" stroke=\"#6b7177\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"16\" r=\"3.2\" fill=\"#7cb342\"/></svg>", "rod": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"13\" y=\"8\" width=\"6\" height=\"20\" rx=\"1.5\" fill=\"#b7bcc2\" stroke=\"#6b7177\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"9\" r=\"5.5\" fill=\"#e3e6e9\" stroke=\"#6b7177\" stroke-width=\"2\"/><circle cx=\"16\" cy=\"9\" r=\"2\" fill=\"#5c8fb0\"/></svg>", "other": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#b7bcc2\" stroke=\"#6b7177\" stroke-width=\"2\"/><circle cx=\"11\" cy=\"16\" r=\"1.9\" fill=\"#6b7177\"/><circle cx=\"16\" cy=\"16\" r=\"1.9\" fill=\"#6b7177\"/><circle cx=\"21\" cy=\"16\" r=\"1.9\" fill=\"#6b7177\"/></svg>", "unknown": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"12\" fill=\"#e3e6e9\" stroke=\"#6b7177\" stroke-width=\"2\" stroke-dasharray=\"3 2.5\"/><path d=\"M12.5 13a3.5 3.5 0 1 1 5 3.2c-1.1.6-1.5 1.2-1.5 2.3\" fill=\"none\" stroke=\"#6b7177\" stroke-width=\"2\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"22.5\" r=\"1.4\" fill=\"#6b7177\"/></svg>"};
 const UI={"home": "<path d=\"M4 11l8-7 8 7v9H4z\"/><path class=\"ac\" d=\"M10 20v-5h4v5\"/>", "found": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path class=\"ac\" d=\"M8.5 12.5l2.5 2.5 4.5-5\"/>", "map": "<path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z\"/><path class=\"ac\" d=\"M9 4v14M15 6v14\"/>", "search": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path class=\"ac\" d=\"M15.5 15.5L20 20\"/>", "near": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle class=\"ac f\" cx=\"12\" cy=\"12\" r=\"2.8\"/>", "layers": "<path d=\"M12 3l9 5-9 5-9-5z\"/><path class=\"ac\" d=\"M3 12l9 5 9-5\"/><path d=\"M3 16l9 5 9-5\"/>", "filter": "<path d=\"M4 5h16l-6 8v6l-4-2v-4z\"/><path class=\"ac\" d=\"M9 8h6\"/>", "menu": "<circle cx=\"12\" cy=\"5\" r=\"1.6\" class=\"f\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" class=\"f\"/><circle cx=\"12\" cy=\"19\" r=\"1.6\" class=\"f\"/>", "locate": "<circle cx=\"12\" cy=\"12\" r=\"6\"/><path d=\"M12 2v4M12 18v4M2 12h4M18 12h4\"/><circle class=\"ac f\" cx=\"12\" cy=\"12\" r=\"2\"/>", "back": "<path d=\"M13 5l-7 7 7 7\"/><path class=\"ac\" d=\"M6 12h14\"/>", "check": "<path class=\"ac\" d=\"M5 12.5l4.5 4.5L19 7\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "save": "<path d=\"M5 4h11l3 3v13H5z\"/><path class=\"ac\" d=\"M8 4v5h7V4\"/>", "trash": "<path d=\"M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13\"/><path class=\"ac\" d=\"M10 11v6M14 11v6\"/>", "upload": "<path d=\"M5 20h14\"/><path class=\"ac\" d=\"M12 16V4M7 9l5-5 5 5\"/>", "download": "<path d=\"M5 20h14\"/><path class=\"ac\" d=\"M12 4v12M7 11l5 5 5-5\"/>", "doc": "<path d=\"M6 3h9l4 4v14H6z\"/><path class=\"ac\" d=\"M9 12h7M9 16h7\"/>", "nav": "<path d=\"M4 11l16-7-7 16-2-7z\"/><path class=\"ac\" d=\"M11 13l9-9\"/>", "pin": "<path d=\"M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z\"/><circle class=\"ac f\" cx=\"12\" cy=\"10\" r=\"2.2\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path class=\"ac\" d=\"M12 11v5M12 8v.1\"/>", "desc": "<path d=\"M5 6h14M5 11h14M5 16h9\"/><path class=\"ac\" d=\"M5 21h5\"/>", "log": "<path d=\"M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z\"/><path class=\"ac\" d=\"M9 9h6M9 13h6\"/>", "edit": "<path d=\"M4 20l1-4L16 5l3 3L8 19z\"/><path class=\"ac\" d=\"M14 7l3 3\"/>", "reset": "<path d=\"M5 12a7 7 0 1 0 2.5-5.4\"/><path class=\"ac\" d=\"M4 5v4h4\"/>", "close": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "all": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path class=\"ac\" d=\"M8 12.5l3 3 5-6\"/>", "hide": "<path d=\"M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z\"/><path class=\"ac\" d=\"M4 4l16 16\"/>", "warn": "<path d=\"M12 3l10 18H2z\"/><path class=\"ac\" d=\"M12 10v5M12 18v.1\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7z\"/>", "county": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"1\"/><path d=\"M4 12h16\"/><path class=\"ac\" d=\"M12 4v16\"/>", "gear":'<circle cx="12" cy="12" r="3"/><path class="ac" d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',"iowa": "<path d=\"M3 5h12.5l1.5 1.5L19 8l1 2.5-1.5 2.5 1.5 2-1.5 3-2 2H3z\"/><circle class=\"ac f\" cx=\"19.2\" cy=\"10.2\" r=\"1.7\"/>", "empty": "<path d=\"M3 8l9-5 9 5v9l-9 5-9-5z\"/><path class=\"ac\" d=\"M3 8l9 5 9-5M12 13v9\"/>"};
 const MKW={"benchmark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#1e88e5\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "triangulation": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,3 29,28 3,28\" fill=\"#e53935\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "horizontal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,2 30,16 16,30 2,16\" fill=\"#8e24aa\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "reference": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#fb8c00\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "azimuth": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,2 20,12 30,12 22,19 25,29 16,23 7,29 10,19 2,12 12,12\" fill=\"#00897b\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "tidal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#00acc1\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "boundary": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#6d4c41\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "traverse": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,3 29,28 3,28\" fill=\"#7cb342\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "rod": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,2 30,16 16,30 2,16\" fill=\"#546e7a\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "other": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#757575\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "unknown": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#9e9e9e\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>"};
 const EMO={"home": "⌂", "found": "✔", "map": "🗺", "search": "🔍", "near": "◉", "layers": "🗺️", "filter": "⛃", "menu": "⋮", "locate": "◎", "back": "←", "check": "✓", "x": "✕", "gear": "⚙"};
-let THEME=['weird','dark','field'].includes(localStorage.getItem('theme'))?localStorage.getItem('theme'):'grey';
-['weird','dark','field'].forEach(t=>document.body.classList.toggle(t,THEME===t));
-document.querySelector('meta[name=theme-color]').content={dark:'#161616',field:'#1f3d2b'}[THEME]||'#424242';
+let THEME=['weird','dark','field','topo'].includes(localStorage.getItem('theme'))?localStorage.getItem('theme'):'grey';
+['weird','dark','field','topo'].forEach(t=>document.body.classList.toggle(t,THEME===t));
+document.querySelector('meta[name=theme-color]').content={dark:'#161616',field:'#1f3d2b',topo:'#14283b'}[THEME]||'#424242';
 /* marker icons for the Field Notes theme: rounded colored tiles with a white glyph */
 const MKFC={benchmark:'#1e6fb8',triangulation:'#d84a3a',horizontal:'#7b3f9e',reference:'#e8891a',azimuth:'#0f8b7d',tidal:'#0a9bb5',boundary:'#7a5238',traverse:'#6a9a2a',rod:'#4d6470',other:'#6f6f6a',unknown:'#8a8a84'};
 const MKFG={benchmark:'<circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-width="2.6"/>',triangulation:'<path d="M16 8.5l7.5 13h-15z" fill="#fff"/>',horizontal:'<path d="M16 8l8 8-8 8-8-8z" fill="#fff"/>',reference:'<rect x="10.5" y="10.5" width="11" height="11" fill="#fff"/>',azimuth:'<path d="M16 8v16M8 16h16" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',tidal:'<path d="M7.5 18c2.5-5 5 5 8.5 0s6 5 8.5 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',boundary:'<path d="M10 9v14M22 9v14M10 16h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',traverse:'<path d="M8 22l8-12 8 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>',rod:'<rect x="14.5" y="8" width="3" height="16" fill="#fff"/>',other:'<circle cx="11" cy="16" r="1.9" fill="#fff"/><circle cx="16" cy="16" r="1.9" fill="#fff"/><circle cx="21" cy="16" r="1.9" fill="#fff"/>',unknown:'<path d="M12.5 13a3.5 3.5 0 1 1 5 3.2c-1.1.6-1.5 1.2-1.5 2.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="22.5" r="1.4" fill="#fff"/>'};
 const MKF={};Object.keys(MK).forEach(k=>MKF[k]='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="8" fill="'+(MKFC[k]||MKFC.other)+'" stroke="#fffcf3" stroke-width="2"/>'+(MKFG[k]||MKFG.other)+'</svg>');
-const icT=(t,k)=>{const s=t==='weird'?MKW:t==='field'?MKF:MK;return 'data:image/svg+xml,'+encodeURIComponent(s[k]||s.other);};
+
+/* Complete Topographic Atlas marker-image set: a distinct custom glyph for every category. */
+const MKT={
+benchmark:'<circle cx="16" cy="16" r="12" fill="#176b87" stroke="#f5fbff" stroke-width="2"/><circle cx="16" cy="16" r="7" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16" cy="16" r="2.2" fill="#f2b75e"/>',
+triangulation:'<path d="M16 3L29 27H3Z" fill="#bd5147" stroke="#f5fbff" stroke-width="2"/><path d="M16 10v9M12 22h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+horizontal:'<path d="M16 2L30 16 16 30 2 16Z" fill="#765a9c" stroke="#f5fbff" stroke-width="2"/><path d="M9 16h14M16 9v14" stroke="#fff" stroke-width="1.8"/>',
+reference:'<rect x="4" y="4" width="24" height="24" rx="3" fill="#d28b35" stroke="#f5fbff" stroke-width="2"/><path d="M10 10h12v12H10z" fill="none" stroke="#fff" stroke-width="1.8"/>',
+azimuth:'<path d="M16 2l3.4 9.2L29 12l-7.4 6.2L24 28l-8-5.2L8 28l2.4-9.8L3 12l9.6-.8Z" fill="#287b76" stroke="#f5fbff" stroke-width="1.8"/><circle cx="16" cy="16" r="2.2" fill="#fff"/>',
+tidal:'<circle cx="16" cy="16" r="12" fill="#268da3" stroke="#f5fbff" stroke-width="2"/><path d="M6 17c3-6 6 6 10 0s7 6 10 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+boundary:'<path d="M6 5h20v22H6z" fill="#8a6248" stroke="#f5fbff" stroke-width="2"/><path d="M11 8v16M21 8v16M11 16h10" stroke="#fff" stroke-width="1.8"/>',
+traverse:'<path d="M16 3L29 27H3Z" fill="#668d49" stroke="#f5fbff" stroke-width="2"/><path d="M9 22l7-12 7 12M16 10v12" fill="none" stroke="#fff" stroke-width="1.8"/>',
+rod:'<rect x="12" y="5" width="8" height="22" rx="3" fill="#647b89" stroke="#f5fbff" stroke-width="2"/><path d="M12 11h8M12 17h8M12 23h8" stroke="#fff" stroke-width="1.4"/>',
+other:'<circle cx="16" cy="16" r="12" fill="#667782" stroke="#f5fbff" stroke-width="2"/><circle cx="10" cy="16" r="1.8" fill="#fff"/><circle cx="16" cy="16" r="1.8" fill="#fff"/><circle cx="22" cy="16" r="1.8" fill="#fff"/>',
+unknown:'<circle cx="16" cy="16" r="12" fill="#9aa8ae" stroke="#f5fbff" stroke-width="2" stroke-dasharray="3 2"/><path d="M12 12a4 4 0 1 1 5.8 3.6c-1.2.7-1.8 1.4-1.8 2.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="22.5" r="1.2" fill="#fff"/>'
+};
+
+const icT=(t,k)=>{const s=t==='weird'?MKW:t==='field'?MKF:t==='topo'?MKT:MK;return 'data:image/svg+xml,'+encodeURIComponent(s[k]||s.other);};
 const ic=k=>icT(THEME,k);
 const U=(n,c)=>THEME==='weird'&&EMO[n]?`<span class="ui emo">${EMO[n]}</span>`:`<svg class="ui ${c||''}" viewBox="0 0 24 24" aria-hidden="true">${UI[n]||''}</svg>`;
 
@@ -247,28 +293,33 @@ const visible=f=>{const p=f.properties,s=st(p.pid);
 const origin=()=>pos||(map?{lat:map.getCenter().lat,lng:map.getCenter().lng}:{lat:41.9,lng:-93.5});
 
 /* ---------- navigation ---------- */
-const TITLES={home:'Temporary',map:'Map',search:'Search',near:'Nearby',found:'Logged markers',filter:'Filter'};
+const TITLES={home:'BHunt',map:'Map',search:'Search',near:'Nearby',found:'Logged markers',filter:'Filter',profile:'My profile'};
 function show(p){
  if(p==='filter'){openFilter();return;}
  cur=p;document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='p-'+p));
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
  $('appT').textContent=TITLES[p];$('appbar').className='pg-'+p;$('menu').classList.remove('on');
  if(p==='map'){setTimeout(()=>{map.invalidateSize();draw();},50);}
- if(p==='home')buildHome();if(p==='near')buildNear();if(p==='found')buildFound();if(p==='search')buildSearch();if(p==='filter')buildFilter();
+ if(p==='profile')buildProfilePage();if(p==='home')buildHome();if(p==='near')buildNear();if(p==='found')buildFound();if(p==='search')buildSearch();if(p==='filter')buildFilter();
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
 $('appLogo').onclick=()=>show('home');$('appLogo').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show('home');}};
 $('bGear').onclick=()=>openSettings();
 $('bMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('on');};
 document.addEventListener('click',()=>$('menu').classList.remove('on'));
-$('mF').onclick=()=>openFilter();
+$('mF').onclick=()=>openFilter();$('mLegend').onclick=()=>openLegend();
 $('mH').onclick=()=>{hideDone=!hideDone;$('hv').textContent=hideDone?'on':'off';updDot();draw();};
 $('mE').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(logs)],{type:'application/json'}));a.download='my-logs.json';a.click();};
 $('mI').onclick=()=>{const i=document.createElement('input');i.type='file';i.onchange=async()=>{try{Object.assign(logs,JSON.parse(await i.files[0].text()));save();draw();}catch(e){alert('Bad file');}};i.click();};
 
+function openLegend(){
+ const m=$('mmodal');
+ m.innerHTML=`<div class="msheet" style="max-height:52vh"><div class="mh"><span>Map icons &amp; marker types</span><button id="lgX">Close</button></div><div class="legend-grid">${Object.keys(CATS).map(k=>`<div class="legend-item"><img src="${ic(k)}"><span>${CATS[k]}</span></div>`).join('')}</div></div>`;
+ m.classList.add('on');$('lgX').onclick=()=>m.classList.remove('on');
+}
 /* ---------- home ---------- */
 let profile=JSON.parse(localStorage.getItem('profile')||'null')||{};
-profile=Object.assign({name:'Surveyor',since:Date.now(),bio:'',color:'',photo:'',nameChangedAt:0,dirty:false,dirtyName:false},profile);
+profile=Object.assign({name:'Surveyor',since:Date.now(),bio:'',color:'',photo:'',badges:[],nameChangedAt:0,dirty:false,dirtyName:false},profile);
 const COLOR_PRESETS=['#8bc34a','#ff9f1c','#4fc3f7','#ba68c8','#ef5350','#ffd54f','#4db6ac','#a1887f'];
 const saveProfileLocal=()=>{try{localStorage.setItem('profile',JSON.stringify(profile));}catch(e){console.error('profile not saved',e);}};
 saveProfileLocal();
@@ -293,18 +344,21 @@ window.profileStats=profileStats;
 const myProfileView=()=>Object.assign({},profile,{stats:profileStats()});
 /* called by the cloud code when a synced profile exists */
 window.adoptCloudProfile=c=>{
- profile.name=cleanName(c.name)||profile.name;profile.bio=String(c.bio||'').slice(0,160);profile.color=safeColor(c.color);profile.photo=safePhoto(c.photo);
+ profile.name=cleanName(c.name)||profile.name;profile.bio=String(c.bio||'').slice(0,160);profile.color=safeColor(c.color);profile.photo=safePhoto(c.photo);profile.badges=Array.isArray(c.badges)?c.badges.slice(0,5):profile.badges||[];
  if(+c.since)profile.since=+c.since;profile.nameChangedAt=+c.nameChangedAt||0;profile.dirty=false;profile.dirtyName=false;saveProfileLocal();
 };
 window.onAuthUi=()=>{if(cur==='search'&&$('sq'))runSearch();};
 function openProfile(p,isMe){
  const st=p.stats,n=v=>Number(v)||0,m=$('pmodal');
+ const badgeOwner=isMe?profile:p;
+ const badgeHTML=Array.isArray(badgeOwner.badges)&&badgeOwner.badges.length?`<div class="badge-strip">${badgeOwner.badges.slice(0,5).map(id=>{const z=computeBadges().list.find(x=>x.id===id);return z?`<div class="badge-mini" title="${esc(z.desc)}">${badgeSVG(z)}<span>${esc(z.name)}</span></div>`:''}).join('')}</div>`:'';
  m.innerHTML=`<div class="msheet"><div class="mh"><span>${isMe?'My profile':'Profile'}</span>${isMe?'<button id="pvE">Edit</button>':''}<button id="pvX">Close</button></div>
  <div class="pcard">${avatarHTML(p,'lg')}<h2>${esc(p.name)}</h2>${p.bio?`<div class="bio">${esc(p.bio)}</div>`:''}<div class="sub">Member since ${new Date(+p.since||Date.now()).toLocaleDateString()}</div></div>
+ ${badgeHTML}
  ${st?`<div class="stats"><div>${U('check')}<b>${n(st.found)}</b><span>Found</span></div><div>${U('x')}<b>${n(st.dnf)}</b><span>Not found</span></div><div>${U('county')}<b>${n(st.counties)}</b><span>Counties</span></div></div><div class="sub" style="text-align:center;padding:0 16px 18px">${n(st.badges)} badges earned</div>`:'<div class="empty" style="padding:24px">No stats shared yet.</div>'}</div>`;
- m.classList.add('on');swipeClose(m);
- $('pvX').onclick=()=>m.classList.remove('on');
+ m.classList.add('on');swipeClose(m);$('pvX').onclick=()=>m.classList.remove('on');
  if(isMe)$('pvE').onclick=()=>{m.classList.remove('on');openProfileEditor();};
+ if(!isMe&&p.uid){$('pvFriend').onclick=async()=>{if(!window.cloudAddFriend){alert('Sign in to add friends.');return;}const r=await window.cloudAddFriend(p.uid);$('pvFriend').textContent=r==='accepted'?'Already friends':r==='pending'?'Request sent':'Request sent';$('pvFriend').disabled=true;};}
 }
 $('pmodal').onclick=e=>{if(e.target===$('pmodal'))$('pmodal').classList.remove('on');};
 async function makeAvatar(file){
@@ -322,6 +376,14 @@ async function makeAvatar(file){
 }
 let pfTimer;
 function closePf(){clearInterval(pfTimer);$('pfmodal').classList.remove('on');}
+function buildProfilePage(){
+ const p=myProfileView(),st=p.stats||{};
+ $('p-profile').innerHTML=`<div class="prof">${avatarHTML(p)}<div style="min-width:0"><h2>${esc(p.name)}</h2>${p.bio?`<div class="sub">${esc(p.bio)}</div>`:''}<div class="sub">Member since ${new Date(p.since).toLocaleDateString()}</div></div></div>
+ ${p.badges&&p.badges.length?`<div class="badge-strip">${p.badges.slice(0,5).map(id=>{const b=computeBadges().list.find(x=>x.id===id);return b?`<div class="badge-mini" title="${esc(b.desc)}">${badgeSVG(b)}<span>${esc(b.name)}</span></div>`:''}).join('')}</div>`:'<div class="empty">No badges selected for display.</div>'}
+ <div class="stats"><div>${U('check')}<b>${Number(st.found)||0}</b><span>Found</span></div><div>${U('x')}<b>${Number(st.dnf)||0}</b><span>Not found</span></div><div>${U('county')}<b>${Number(st.counties)||0}</b><span>Counties</span></div></div>
+ <div style="padding:16px"><button class="btn d" id="profileEditPage">Edit profile</button><button class="btn" id="profileBackPage">Back to home</button></div>`;
+ $('profileEditPage').onclick=openProfileEditor;$('profileBackPage').onclick=()=>show('home');
+}
 function openProfileEditor(){
  let photo=profile.photo||'',color=profile.color||'';
  const m=$('pfmodal');
@@ -329,12 +391,15 @@ function openProfileEditor(){
  <div style="padding:16px 16px 4px;text-align:center"><div id="pfAv"></div><div class="btns" style="justify-content:center"><button class="btn" id="pfUp">${U('upload')} Upload photo</button><button class="btn" id="pfRm">${U('trash')} Remove</button></div><input type="file" id="pfFile" accept="image/*" hidden></div>
  <div class="sec">Display name</div><div style="padding:0 16px 8px"><input class="fld" id="pfName" maxlength="30" autocomplete="off" value="${esc(profile.name)}"><div class="sub" id="pfCool" style="margin-top:6px"></div></div>
  <div class="sec">Bio</div><div style="padding:0 16px 8px"><textarea id="pfBio" maxlength="160" placeholder="Tell people what you hunt (160 characters)">${esc(profile.bio)}</textarea></div>
+ <div class="sec">Display badges (up to 5)</div><div class="chips" id="pfBadges">${computeBadges().list.filter(b=>b.done).map(b=>`<label class="chp ${profile.badges.includes(b.id)?'on':''}" style="font-size:12px"><input type="checkbox" value="${b.id}" ${profile.badges.includes(b.id)?'checked':''} style="margin-right:5px">${esc(b.name)}</label>`).join('')||'<span class="sub">Earn badges to display them here.</span>'}</div><div style="padding:0 16px 8px"><button class="btn" id="pfView">View my profile</button></div>
  <div class="sec">Avatar color</div><div class="chips" id="pfCol">${COLOR_PRESETS.map(c=>`<button class="swc ${c===color?'on':''}" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('')}</div>
  <div class="fmsg sub" id="pfMsg">${window.cloudUser?'Your profile is visible to other signed-in users and shows in search.':'Sign in from the Home tab to sync your profile and appear in search.'}</div></div>`;
  m.classList.add('on');swipeClose(m);
  const msg=(t,err)=>{const e=$('pfMsg');e.textContent=t;e.classList.toggle('err',!!err);};
  const drawAv=()=>$('pfAv').innerHTML=avatarHTML({name:cleanName($('pfName').value)||profile.name,color,photo},'lg');
  drawAv();
+ $('pfView').onclick=()=>{const selected=[...$('pfBadges').querySelectorAll('input:checked')].map(x=>x.value);profile.badges=selected.slice(0,5);saveProfileLocal();m.classList.remove('on');show('profile');};
+ $('pfBadges').querySelectorAll('input').forEach(i=>i.onchange=()=>{const checks=[...$('pfBadges').querySelectorAll('input:checked')];if(checks.length>5){i.checked=false;alert('You can display up to 5 badges.');}else i.parentElement.classList.toggle('on',i.checked);});
  const tick=()=>{const left=coolLeft(),i=$('pfName');if(!i)return;i.disabled=left>0;
   $('pfCool').textContent=left>0?`You can change your name again in ${left}s.`:'Names can be changed once a minute.';};
  tick();clearInterval(pfTimer);pfTimer=setInterval(tick,500);
@@ -350,7 +415,7 @@ function openProfileEditor(){
   const nameChanged=nm!==profile.name;
   if(nameChanged&&coolLeft()>0){msg(`Wait ${coolLeft()}s before changing your name again.`,true);return;}
   const prev={name:profile.name,nameChangedAt:profile.nameChangedAt};
-  profile.bio=$('pfBio').value.trim().slice(0,160);profile.color=color;profile.photo=photo;
+  profile.bio=$('pfBio').value.trim().slice(0,160);profile.color=color;profile.photo=photo;profile.badges=[...$('pfBadges').querySelectorAll('input:checked')].map(x=>x.value).slice(0,5);
   if(nameChanged){profile.name=nm;profile.nameChangedAt=Date.now();}
   profile.dirty=true;profile.dirtyName=profile.dirtyName||nameChanged;saveProfileLocal();
   if(!window.cloudUser||!window.cloudSaveProfile){closePf();buildHome();return;}
@@ -376,10 +441,11 @@ function buildHome(){
  found.forEach(([k])=>{const c=byPid.get(k).properties.category;fnd[c]=(fnd[c]||0)+1;});
  const recent=L_.sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,5);
  $('p-home').innerHTML=`<div class="prof" id="profCard" style="cursor:pointer">${avatarHTML(profile)}<div style="min-width:0"><h2>${esc(profile.name)}</h2>${profile.bio?`<div class="sub">${esc(profile.bio)}</div>`:''}<div class="sub">Member since ${new Date(profile.since).toLocaleDateString()}</div><div class="sub">${window.cloudUser?'Synced: '+esc(window.cloudUser.email||''):'Saved on this device'}</div></div><button id="pEdit">${U('edit')} Edit</button></div>
+ ${profile.badges&&profile.badges.length?`<div class="badge-strip">${profile.badges.slice(0,5).map(id=>{const b=computeBadges().list.find(x=>x.id===id);return b?`<div class="badge-mini" title="${esc(b.desc)}">${badgeSVG(b)}<span>${esc(b.name)}</span></div>`:''}).join('')}</div>`:''}
  <div class="stats"><div>${U('check')}<b>${found.length}</b><span>Found</span></div><div>${U('x')}<b>${dnf.length}</b><span>Not found</span></div><div>${U('county')}<b>${counties.size}</b><span>Counties</span></div></div>
  <div style="padding:0 16px 14px"><div class="sbox" style="margin:0"><input id="hq" placeholder="PID, name, person or lat,lon"><button id="hgo" aria-label="Search">${U('search')}</button></div></div>
  <div class="card" id="badgeBtn" style="cursor:pointer;display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Badges &amp; achievements</b><div class="sub">${BD.earned} of ${BD.total} earned. Tap to see progress.</div></div><div style="display:flex;gap:2px">${BD.list.filter(b=>b.done).slice(-3).map(b=>badgeSVG(b).replace('width="44" height="44"','width="30" height="30"')).join('')}</div></div>
- <div class="card"><h3>Progress by type</h3>${Object.keys(tot).map(k=>`<div class="pr"><img src="${ic(k)}"><span style="width:110px">${CATS[k]}</span><div class="bar"><i style="width:${(fnd[k]||0)/tot[k]*100}%"></i></div><em>${fnd[k]||0} / ${tot[k]}</em></div>`).join('')||'<div class="sub">No data loaded.</div>'}</div>
+ <div class="card"><h3>Progress by type</h3><div class="type-help">Each bar shows your finds compared with the total loaded.</div><details style="margin:4px 0 10px"><summary style="font-size:13px;color:#558b2f;cursor:pointer">What does each marker type mean?</summary>${Object.keys(CATS).map(k=>`<div class="type-help" style="margin:7px 0"><b>${CATS[k]}:</b> ${TYPE_INFO[k]}</div>`).join('')}</details>${Object.keys(tot).map(k=>`<div class="pr"><img src="${ic(k)}"><span style="width:110px;cursor:help" title="${esc(TYPE_INFO[k]||'Survey marker category')}">${CATS[k]}</span><div class="bar"><i style="width:${(fnd[k]||0)/tot[k]*100}%"></i></div><em>${fnd[k]||0} / ${tot[k]}</em></div>`).join('')||'<div class="sub">No data loaded.</div>'}</div>
  <div class="card"><h3>Recent logs</h3>${recent.length?recent.map(([k,l])=>`<div class="pr" style="cursor:pointer" data-pid="${esc(k)}"><img src="${ic(byPid.get(k).properties.category)}"><span style="flex:1">${esc(byPid.get(k).properties.name||k)}</span><em style="min-width:90px">${l.s==='found'?U('check'):U('x')} ${new Date(l.t).toLocaleDateString()}</em></div>`).join(''):'<div class="sub">Nothing yet. Open a marker and tap Found.</div>'}</div>
  <div class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Account</b><div class="sub">${window.cloudUser?'Signed in. Logs sync to your account.':'Sign in to back up and sync your logs.'}</div></div><button class="btn" id="acctBtn">${window.cloudUser?'Sign out':'Sign in with Google'}</button><button class="btn" id="expBtn">Export</button></div>
  <div class="info" style="padding:0 16px 20px;margin:0"><b>${feats.length.toLocaleString()}</b> markers loaded · Location: ${pos?ddm(pos.lat,'N','S')+' '+ddm(pos.lng,'E','W'):'not acquired'}<br>Data: NOAA National Geodetic Survey</div>`;
@@ -429,9 +495,19 @@ function searchPeople(q){
   let r;try{r=await window.cloudSearchProfiles(q)||[];}catch(e){console.error('profile search failed',e);if(tok===pTok)hint('Profile search is unavailable right now.');return;}
   if(tok!==pTok)return;
   PEOPLE={};r.forEach(p=>PEOPLE[p.uid]=p);
-  box.innerHTML=r.length?'<div class="sech">People</div>'+r.map(personHTML).join(''):'';
+  box.innerHTML=(r.length?'<div class="sech">People</div>'+r.map(personHTML).join(''):'')+`<div style="padding:8px 16px"><button class="btn d" id="friendsOpen">Friends &amp; weekly activity</button></div>`;
+  $('friendsOpen').onclick=openFriends;
   box.querySelectorAll('[data-uid]').forEach(e=>e.onclick=()=>{const me=window.cloudUser&&e.dataset.uid===window.cloudUser.uid;openProfile(me?myProfileView():PEOPLE[e.dataset.uid],me);});
  },300);
+}
+async function openFriends(){
+ const m=$('pmodal');m.innerHTML=`<div class="msheet"><div class="mh"><span>Friends</span><button id="frClose">Close</button></div><div id="frContent" class="empty">Loading friends...</div></div>`;m.classList.add('on');$('frClose').onclick=()=>m.classList.remove('on');
+ if(!window.cloudGetFriends){$('frContent').textContent='Sign in with Google to use friends.';return;}
+ try{const data=await window.cloudGetFriends();const friends=data.friends||[],pending=data.pending||[];
+ $('frContent').innerHTML=`${pending.length?'<div class="sec">Friend requests</div>'+pending.map(x=>`<div class="item"><div style="flex:1"><b>${esc(x.name)}</b><div class="sub">Wants to be your friend</div></div><button class="btn" data-accept="${x.uid}">Accept</button></div>`).join(''):''}<div class="sec">Your friends</div>${friends.length?`<div class="friends-row">${friends.map(x=>`<div class="friend-chip" data-fuid="${x.uid}">${avatarHTML(x)}<span>${esc(x.name)}</span></div>`).join('')}</div>`:'<div class="sub" style="padding:8px 16px">No friends yet. Search for people and send a friend request.</div>'}<div class="sec">Friends' activity · last 7 days</div>${friends.flatMap(f=>(f.activity||[]).map(a=>({f,a}))).filter(x=>Date.now()-Number(x.a.time)<7*864e5).sort((a,b)=>b.a.time-a.a.time).map(x=>`<div class="item"><div style="flex:1"><b>${esc(x.f.name)}</b><div class="sub">${x.a.status==='found'?'Found':'Marked not found'} · ${esc(x.a.name||x.a.pid||'Survey marker')}</div></div><div class="d">${new Date(x.a.time).toLocaleDateString()}</div></div>`).join('')||'<div class="sub" style="padding:8px 16px">No friend activity this week.</div>'}`;
+ $('frContent').querySelectorAll('[data-accept]').forEach(b=>b.onclick=async()=>{await window.cloudAcceptFriend(b.dataset.accept);openFriends();});
+ $('frContent').querySelectorAll('[data-fuid]').forEach(b=>b.onclick=()=>{const f=friends.find(x=>x.uid===b.dataset.fuid);if(f){m.classList.remove('on');openProfile(f,false);}});
+ }catch(e){$('frContent').textContent='Could not load friends. Check your connection and Firestore rules.';}
 }
 function runSearch(){const q=$('sq').value.trim().toLowerCase();
  searchPeople(q.length<2?'':q);
@@ -556,7 +632,7 @@ $('swipe').onscroll=()=>setTab(Math.round($('swipe').scrollLeft/$('swipe').clien
 addEventListener('popstate',()=>closeDetail());
 
 function openSettings(){
- const th=[['grey','Grey Theme (AI Slop)','Default. Simple grey icons with small colored parts.'],['dark','Dark Theme (AI Slop)','Everything darker. Same grey icons.'],['weird','Weird Theme (AI Slop)','The first version: bright colored shapes.'],['field','Field Notes Theme (Claude\u2019s Own)','Forest green, warm paper and safety orange, with rounded corners and colored tile markers.']];
+ const th=[['grey','Grey Theme','Default neutral theme with classic marker symbols.'],['dark','Dark Theme','Dark surfaces with the classic marker symbols.'],['weird','Bright Theme','High-contrast colored marker shapes.'],['field','Field Notes Theme','Forest green, warm paper, orange accents and rounded marker tiles.'],['topo','Topographic Atlas Theme (ChatGPT)','Navy, coastal teal and brass accents, subtle contour-map backgrounds, and a custom illustrated icon for every marker type.']];
  $('smodal').innerHTML=`<div class="msheet"><div class="mh"><span>Settings</span><button id="sX">Close</button></div><div class="sec">Theme</div>`+
  th.map(([k,n,d])=>`<label class="opt"><input type="radio" name="th" value="${k}" ${THEME===k?'checked':''}><div style="flex:1">${n}<small>${d}</small></div><div class="pv">${['benchmark','triangulation','reference','azimuth'].map(x=>`<img src="${icT(k,x)}">`).join('')}</div></label>`).join('')+`</div>`;
  $('smodal').classList.add('on');
@@ -601,6 +677,7 @@ function computeBadges(){
  [[1,'Not Found Report'],[10,'Persistent']].forEach(([n,t],i)=>add('Not found','n'+n,t,'Report '+n+' mark'+(n>1?'s':'')+' as not found',nf,n,i,n));
  const beta=!!grants.beta;
  B.push({g:'Special',id:'beta',name:'Beta Tester',desc:'Made an account during the beta',cur:beta?1:0,goal:1,tier:4,txt:'β',done:beta});
+ const artist=!!grants.artist;B.push({g:'Special',id:'artist',name:'Artist',desc:'Recognizes a BHunt member who creates original survey or geocaching artwork.',cur:artist?1:0,goal:1,tier:4,txt:'ART',done:artist});
  return {list:B,earned:B.filter(b=>b.done).length,total:B.length};
 }
 const TIER=['#a1683a','#9ea5ab','#d4af37','#3aa6a0','#8e5bd0'];
@@ -643,7 +720,7 @@ const fav=document.createElement('link');fav.rel='icon';fav.href='icon-192.png';
 </script><script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import{getFirestore,doc,getDoc,setDoc,collection,query,where,limit,getDocs,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import{getFirestore,doc,getDoc,setDoc,updateDoc,collection,query,where,limit,getDocs,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCI3hwlwRNiptEHYX2hlPlmH0BC-L07Xvg",authDomain:"marks-50332.firebaseapp.com",projectId:"marks-50332",storageBucket:"marks-50332.firebasestorage.app",messagingSenderId:"126433025602",appId:"1:126433025602:web:160adcf1b0aff322b9d7db"});
 const auth=getAuth(app),db=getFirestore(app);
 const ref=u=>doc(db,'users',u.uid,'private','logs');
@@ -651,7 +728,7 @@ const pref=u=>doc(db,'profiles',u.uid);   // public-to-signed-in-users profile (
 const BETA_OPEN=true; // set to false to stop giving the Beta Tester badge to new accounts
 let timer=null,pExists=false;
 const ms=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:0);
-const publicFields=p=>({name:p.name,nameLower:p.name.toLowerCase(),bio:p.bio||'',color:p.color||'',photo:p.photo||'',since:p.since});
+const publicFields=p=>({name:p.name,nameLower:p.name.toLowerCase(),bio:p.bio||'',color:p.color||'',photo:p.photo||'',badges:Array.isArray(p.badges)?p.badges.slice(0,5):[],since:p.since});
 
 /* create or update my profile. Name changes stamp a server time so the rules can enforce the 1-minute wait. */
 window.cloudSaveProfile=async(p,nameChanged)=>{
@@ -675,8 +752,12 @@ window.cloudSearchProfiles=async q=>{
  if(!auth.currentUser)return[];
  q=String(q).toLowerCase().trim();if(q.length<2)return[];
  const snap=await getDocs(query(collection(db,'profiles'),where('nameLower','>=',q),where('nameLower','<=',q+'\uf8ff'),limit(12)));
- return snap.docs.map(d=>{const x=d.data();return{uid:d.id,name:x.name,bio:x.bio,color:x.color,photo:x.photo,since:x.since,stats:x.stats||null};});
+ return snap.docs.map(d=>{const x=d.data();return{uid:d.id,name:x.name,bio:x.bio,color:x.color,photo:x.photo,badges:x.badges||[],activity:x.activity||[],since:x.since,stats:x.stats||null};});
 };
+const friendDoc=(a,b)=>doc(db,'friendships',[a,b].sort().join('_'));
+window.cloudAddFriend=async target=>{const u=auth.currentUser;if(!u)throw new Error('Sign in required');if(target===u.uid)return 'self';const r=await getDoc(friendDoc(u.uid,target));if(r.exists())return r.data().status;await setDoc(friendDoc(u.uid,target),{users:[u.uid,target],from:u.uid,status:'pending',created:Date.now()});return 'pending';};
+window.cloudAcceptFriend=async from=>{const u=auth.currentUser;if(!u)throw new Error('Sign in required');await updateDoc(friendDoc(u.uid,from),{status:'accepted',accepted:Date.now()});};
+window.cloudGetFriends=async()=>{const u=auth.currentUser;if(!u)throw new Error('Sign in required');const snap=await getDocs(query(collection(db,'friendships'),where('users','array-contains',u.uid)));const friends=[],pending=[];for(const d of snap.docs){const x=d.data(),other=x.users.find(id=>id!==u.uid);if(!other)continue;const ps=await getDoc(doc(db,'profiles',other));if(!ps.exists())continue;const v=ps.data(),item={uid:other,name:v.name,bio:v.bio,color:v.color,photo:v.photo,badges:v.badges||[],activity:v.activity||[],since:v.since,stats:v.stats||null};if(x.status==='accepted')friends.push(item);else if(x.from!==u.uid)pending.push(item);}return{friends,pending};};
 async function syncProfile(u){
  const s=await getDoc(pref(u));
  if(s.exists()){
@@ -685,7 +766,7 @@ async function syncProfile(u){
    const r=await window.cloudSaveProfile(profile,!!profile.dirtyName&&profile.name!==c.name);
    if(r.ok){profile.dirty=false;profile.dirtyName=false;saveProfileLocal();return;}
   }
-  window.adoptCloudProfile({name:c.name,bio:c.bio,color:c.color,photo:c.photo,since:c.since,nameChangedAt:ms(c.nameChangedAt)});
+  window.adoptCloudProfile({name:c.name,bio:c.bio,color:c.color,photo:c.photo,badges:c.badges||[],since:c.since,nameChangedAt:ms(c.nameChangedAt)});
  }else{
   pExists=false;
   if(profile.name&&profile.name!=='Surveyor'){ // only publish a profile once a name was chosen
@@ -695,7 +776,7 @@ async function syncProfile(u){
  }
 }
 window.cloudPush=()=>{const u=auth.currentUser;if(!u)return;clearTimeout(timer);timer=setTimeout(async()=>{
- try{await setDoc(ref(u),{logs:JSON.stringify(logs),granted:grants,updated:Date.now()});}catch(e){console.error('sync failed',e);}
+ try{await setDoc(ref(u),{logs:JSON.stringify(logs),granted:grants,updated:Date.now()});const activity=Object.entries(logs).filter(([pid,l])=>Date.now()-(l.t||0)<7*864e5&&byPid.has(pid)).map(([pid,l])=>({pid,status:l.s,time:l.t,name:byPid.get(pid).properties.name||pid,category:byPid.get(pid).properties.category})).slice(0,40);if(pExists)await setDoc(pref(u),{activity},{merge:true});}catch(e){console.error('sync failed',e);}
  try{
   if(profile.dirty){const r=await window.cloudSaveProfile(profile,!!profile.dirtyName);if(r.ok){profile.dirty=false;profile.dirtyName=false;saveProfileLocal();}}
   else if(pExists){const st=window.profileStats&&window.profileStats();if(st)await setDoc(pref(u),{stats:st,updated:Date.now()},{merge:true});}
