@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><link rel="manifest" href="manifest.json">
+<html lang="en"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#424242"><meta name="apple-mobile-web-app-capable" content="yes">
@@ -145,14 +145,49 @@ body.dark .pr .bar{background:#333}body.dark .warnb{background:#2a2a2a}
 body.dark .chp{border-color:#555}body.dark .grab{background:#555}
 body.dark .mh button{color:#9ccc65}
 *{border-radius:0 !important}
+
+/* ---- app icon in the top bars ---- */
+#appbar .logo{display:flex;align-items:center;cursor:pointer;flex:none}
+#appbar .logo svg{width:38px;height:38px;display:block}
+#dbar .dlogo{flex:none;display:flex;margin:0 4px 0 -4px}#dbar .dlogo svg{width:30px;height:30px;display:block}
+/* ---- profiles ---- */
+.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.lg{width:96px;height:96px;font-size:44px;margin:0 auto}.av.lg .ui{width:50px;height:50px}.av.sm{width:40px;height:40px;font-size:18px}.av.sm .ui{width:22px;height:22px}
+.item .av img{width:100%;height:100%}
+.pcard{text-align:center;padding:20px 16px 4px}.pcard h2{margin:12px 0 4px;font-size:22px}.pcard .bio{margin:6px 0 8px;font-size:14px;line-height:1.4;white-space:pre-wrap}
+.fld{width:100%;font:inherit;padding:10px;border:1px solid #bbb;background:#fff;color:inherit}.fld:disabled{opacity:.55}
+.swc{width:34px;height:34px;border:3px solid transparent;cursor:pointer;padding:0}.swc.on{border-color:var(--txt)}
+.sech{padding:10px 16px 2px;font-size:12px;color:#777;text-transform:uppercase;letter-spacing:.5px}
+.item .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item>div:not(.d):not(.av){min-width:0}
+.fmsg{padding:8px 16px 16px;min-height:20px}.fmsg.err{color:#c62828}
+body.dark .fld{background:#2a2a2a;color:#eee;border-color:#444}body.dark .sech{color:#a8a8a8}
+/* ---- Field Notes theme (my own) ---- */
+body.field{--bar:#1f3d2b;--bar2:#16301f;--acc:#ff9f1c;--bg:#f3eee1;--txt:#26301f;background:#f3eee1;color:#26301f}
+body.field .sheet,body.field .item,body.field .sbox,body.field .stats,body.field .card,body.field .log,body.field .menu,body.field .msheet,body.field .mh,body.field .chp,body.field .flt label,body.field .tile,body.field .fld,body.field textarea,body.field select{background:#fffcf3;color:#26301f}
+body.field .sbox input{background:transparent;color:inherit}
+body.field .btn{background:#e8e1cc;color:#26301f}body.field .btn.d{background:var(--bar);color:#fff}body.field .btn.g{background:#2f6b43;color:#fff}body.field .btn.r{background:#c62828;color:#fff}
+body.field .item,body.field .kv,body.field .mh,body.field .opt,body.field .flt label{border-color:#e6dec6}
+body.field .item:active,body.field .menu div:active{background:#f1ead3}
+body.field .sub,body.field .stats span,body.field .info,body.field .card h3,body.field .kv b,body.field .empty,body.field .sec,body.field .sech,body.field .opt small,body.field .pr em,body.field .item .d{color:#6b6a58}
+body.field textarea,body.field select,body.field .fld{border-color:#cfc6ab}
+body.field .chp{border-color:#cfc6ab}body.field .chp.on{background:#2f6b43;border-color:#2f6b43;color:#fff}
+body.field .mh button{color:#2f6b43}body.field .grab{background:#cfc6ab}
+body.field .ib{color:#f3eee1}body.field .tile .ui,body.field .stats .ui,body.field .menu .ui{color:#3d6b4f}body.field .empty .ui{color:#a9a48e}
+body.field .pr .bar{background:#e6dec6}body.field .pr .bar i{background:#2f6b43}body.field .warnb{background:#f7edd2}
+body.field .fab.on{background:var(--acc);color:#1b1b1b}body.field .chip{background:rgba(31,61,43,.92)}
+body.field .btn,body.field .tile,body.field .card,body.field .sbox,body.field .stats,body.field .log,body.field .menu,body.field .chp,body.field select,body.field textarea,body.field .fld,body.field .prof button,body.field .warnb,body.field .swc{border-radius:10px !important}
+body.field .sheet,body.field .msheet,body.field .mh{border-radius:16px 16px 0 0 !important}
+@media(min-width:800px){body.field .sheet{border-radius:14px !important}body.field .msheet{border-radius:12px !important}body.field .mh{border-radius:12px 12px 0 0 !important}}
+body.field .ib,body.field .fab,body.field .av,body.field .me,body.field .dot,body.field .mk .b,body.field .sw,body.field .pr .bar,body.field .pr .bar i{border-radius:50% !important}
+body.field .pr .bar,body.field .pr .bar i{border-radius:4px !important}
 </style></head><body>
 <div id="app">
- <div id="appbar" class="pg-home"><div class="brand"><div class="logo"><i data-u="iowa"></i></div><div style="min-width:0"><div class="t1" id="appT">Temporary</div><div class="t2" id="sub">Iowa Survey Markers</div></div></div>
-  <button class="ib homeOnly" id="bGear" title="Settings"><i data-u="gear"></i></button><button class="ib mapOnly" id="bMaps" title="Switch map"><i data-u="layers"></i></button><button class="ib mapOnly" id="bFilt" title="Filter"><i data-u="filter"></i><i class="dot" id="fdot"></i></button><button class="ib mapOnly" id="bMenu"><i data-u="menu"></i></button></div>
+ <div id="appbar" class="pg-home"><div class="brand"><div class="logo" id="appLogo" role="button" tabindex="0" aria-label="Home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="#b8923a" stroke="#7e5e19" stroke-width="3"/><circle cx="50" cy="50" r="28.5" fill="#d9b968" stroke="#8b6a22" stroke-width="1.5"/><path d="M50 33.5L35.5 64h29z" fill="#6b5a2a" stroke="#6b5a2a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4.4" fill="#8bc34a" stroke="#f0ebd7" stroke-width="1.3"/></svg></div><div style="min-width:0"><div class="t1" id="appT">Temporary</div><div class="t2" id="sub">Iowa Survey Markers</div></div></div>
+  <button class="ib homeOnly" id="bGear" title="Settings" aria-label="Settings"><i data-u="gear"></i></button><button class="ib mapOnly" id="bMaps" title="Switch map" aria-label="Switch map"><i data-u="layers"></i></button><button class="ib mapOnly" id="bFilt" title="Filter" aria-label="Filter"><i data-u="filter"></i><i class="dot" id="fdot"></i></button><button class="ib mapOnly" id="bMenu" aria-label="More options"><i data-u="menu"></i></button></div>
  <div id="pages">
   <div class="page on" id="p-home"></div>
   <div class="page" id="p-map"><div id="map"></div><div class="chip" id="chip"></div>
-   <div class="fabs"><button class="fab" id="bLoc"><i data-u="locate"></i></button></div>
+   <div class="fabs"><button class="fab" id="bLoc" aria-label="My location"><i data-u="locate"></i></button></div>
    <div class="sheet" id="sheet"></div></div>
   <div class="page" id="p-search"></div>
   <div class="page" id="p-near"></div>
@@ -167,9 +202,9 @@ body.dark .mh button{color:#9ccc65}
   <button data-p="near"><i data-u="near"></i>Nearby</button>
  </div>
 </div>
-<div class="modal" id="mmodal"></div><div class="modal" id="fmodal"></div><div class="modal" id="smodal"></div><div class="modal" id="nmodal"></div><div class="modal" id="bmodal"></div>
+<div class="modal" id="mmodal"></div><div class="modal" id="fmodal"></div><div class="modal" id="smodal"></div><div class="modal" id="nmodal"></div><div class="modal" id="bmodal"></div><div class="modal" id="pmodal"></div><div class="modal" id="pfmodal"></div>
 <div class="menu" id="menu"><div id="mF"><i data-u="filter"></i>Filter marker types</div><div id="mE"><i data-u="download"></i>Export my logs</div><div id="mI"><i data-u="upload"></i>Import logs</div><div id="mH"><i data-u="hide"></i>Hide logged marks: <b id="hv">off</b></div></div>
-<div id="detail"><div id="dbar"><button class="ib" id="dBack"><i data-u="back"></i></button><div class="ttl" id="dTtl"></div></div>
+<div id="detail"><div id="dbar"><button class="ib" id="dBack" aria-label="Back"><i data-u="back"></i></button><div class="logo dlogo" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="#b8923a" stroke="#7e5e19" stroke-width="3"/><circle cx="50" cy="50" r="28.5" fill="#d9b968" stroke="#8b6a22" stroke-width="1.5"/><path d="M50 33.5L35.5 64h29z" fill="#6b5a2a" stroke="#6b5a2a" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="4.4" fill="#8bc34a" stroke="#f0ebd7" stroke-width="1.3"/></svg></div><div class="ttl" id="dTtl"></div></div>
  <div id="tabs"><button class="on"><i data-u="info"></i>Details</button><button><i data-u="desc"></i>Description</button><button><i data-u="log"></i>Logbook</button></div>
  <div id="swipe"><div id="t0"></div><div id="t1"></div><div id="t2"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -181,13 +216,18 @@ const MK={"benchmark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 
 const UI={"home": "<path d=\"M4 11l8-7 8 7v9H4z\"/><path class=\"ac\" d=\"M10 20v-5h4v5\"/>", "found": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path class=\"ac\" d=\"M8.5 12.5l2.5 2.5 4.5-5\"/>", "map": "<path d=\"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z\"/><path class=\"ac\" d=\"M9 4v14M15 6v14\"/>", "search": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path class=\"ac\" d=\"M15.5 15.5L20 20\"/>", "near": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle class=\"ac f\" cx=\"12\" cy=\"12\" r=\"2.8\"/>", "layers": "<path d=\"M12 3l9 5-9 5-9-5z\"/><path class=\"ac\" d=\"M3 12l9 5 9-5\"/><path d=\"M3 16l9 5 9-5\"/>", "filter": "<path d=\"M4 5h16l-6 8v6l-4-2v-4z\"/><path class=\"ac\" d=\"M9 8h6\"/>", "menu": "<circle cx=\"12\" cy=\"5\" r=\"1.6\" class=\"f\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\" class=\"f\"/><circle cx=\"12\" cy=\"19\" r=\"1.6\" class=\"f\"/>", "locate": "<circle cx=\"12\" cy=\"12\" r=\"6\"/><path d=\"M12 2v4M12 18v4M2 12h4M18 12h4\"/><circle class=\"ac f\" cx=\"12\" cy=\"12\" r=\"2\"/>", "back": "<path d=\"M13 5l-7 7 7 7\"/><path class=\"ac\" d=\"M6 12h14\"/>", "check": "<path class=\"ac\" d=\"M5 12.5l4.5 4.5L19 7\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "save": "<path d=\"M5 4h11l3 3v13H5z\"/><path class=\"ac\" d=\"M8 4v5h7V4\"/>", "trash": "<path d=\"M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13\"/><path class=\"ac\" d=\"M10 11v6M14 11v6\"/>", "upload": "<path d=\"M5 20h14\"/><path class=\"ac\" d=\"M12 16V4M7 9l5-5 5 5\"/>", "download": "<path d=\"M5 20h14\"/><path class=\"ac\" d=\"M12 4v12M7 11l5 5 5-5\"/>", "doc": "<path d=\"M6 3h9l4 4v14H6z\"/><path class=\"ac\" d=\"M9 12h7M9 16h7\"/>", "nav": "<path d=\"M4 11l16-7-7 16-2-7z\"/><path class=\"ac\" d=\"M11 13l9-9\"/>", "pin": "<path d=\"M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z\"/><circle class=\"ac f\" cx=\"12\" cy=\"10\" r=\"2.2\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path class=\"ac\" d=\"M12 11v5M12 8v.1\"/>", "desc": "<path d=\"M5 6h14M5 11h14M5 16h9\"/><path class=\"ac\" d=\"M5 21h5\"/>", "log": "<path d=\"M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z\"/><path class=\"ac\" d=\"M9 9h6M9 13h6\"/>", "edit": "<path d=\"M4 20l1-4L16 5l3 3L8 19z\"/><path class=\"ac\" d=\"M14 7l3 3\"/>", "reset": "<path d=\"M5 12a7 7 0 1 0 2.5-5.4\"/><path class=\"ac\" d=\"M4 5v4h4\"/>", "close": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "all": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path class=\"ac\" d=\"M8 12.5l3 3 5-6\"/>", "hide": "<path d=\"M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z\"/><path class=\"ac\" d=\"M4 4l16 16\"/>", "warn": "<path d=\"M12 3l10 18H2z\"/><path class=\"ac\" d=\"M12 10v5M12 18v.1\"/>", "person": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7z\"/>", "county": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"1\"/><path d=\"M4 12h16\"/><path class=\"ac\" d=\"M12 4v16\"/>", "gear":'<circle cx="12" cy="12" r="3"/><path class="ac" d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',"iowa": "<path d=\"M3 5h12.5l1.5 1.5L19 8l1 2.5-1.5 2.5 1.5 2-1.5 3-2 2H3z\"/><circle class=\"ac f\" cx=\"19.2\" cy=\"10.2\" r=\"1.7\"/>", "empty": "<path d=\"M3 8l9-5 9 5v9l-9 5-9-5z\"/><path class=\"ac\" d=\"M3 8l9 5 9-5M12 13v9\"/>"};
 const MKW={"benchmark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#1e88e5\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "triangulation": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,3 29,28 3,28\" fill=\"#e53935\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "horizontal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,2 30,16 16,30 2,16\" fill=\"#8e24aa\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "reference": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#fb8c00\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "azimuth": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,2 20,12 30,12 22,19 25,29 16,23 7,29 10,19 2,12 12,12\" fill=\"#00897b\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "tidal": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#00acc1\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "boundary": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect x=\"5\" y=\"5\" width=\"22\" height=\"22\" fill=\"#6d4c41\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "traverse": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,3 29,28 3,28\" fill=\"#7cb342\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "rod": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><polygon points=\"16,2 30,16 16,30 2,16\" fill=\"#546e7a\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "other": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#757575\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>", "unknown": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><circle cx=\"16\" cy=\"16\" r=\"11\" fill=\"#9e9e9e\" stroke=\"#fff\" stroke-width=\"2.5\"/><circle cx=\"16\" cy=\"16\" r=\"2.5\" fill=\"#fff\"/></svg>"};
 const EMO={"home": "⌂", "found": "✔", "map": "🗺", "search": "🔍", "near": "◉", "layers": "🗺️", "filter": "⛃", "menu": "⋮", "locate": "◎", "back": "←", "check": "✓", "x": "✕", "gear": "⚙"};
-let THEME=['weird','dark'].includes(localStorage.getItem('theme'))?localStorage.getItem('theme'):'grey';
-document.body.classList.toggle('weird',THEME==='weird');document.body.classList.toggle('dark',THEME==='dark');
-const icT=(t,k)=>{const s=t==='weird'?MKW:MK;return 'data:image/svg+xml,'+encodeURIComponent(s[k]||s.other);};
+let THEME=['weird','dark','field'].includes(localStorage.getItem('theme'))?localStorage.getItem('theme'):'grey';
+['weird','dark','field'].forEach(t=>document.body.classList.toggle(t,THEME===t));
+document.querySelector('meta[name=theme-color]').content={dark:'#161616',field:'#1f3d2b'}[THEME]||'#424242';
+/* marker icons for the Field Notes theme: rounded colored tiles with a white glyph */
+const MKFC={benchmark:'#1e6fb8',triangulation:'#d84a3a',horizontal:'#7b3f9e',reference:'#e8891a',azimuth:'#0f8b7d',tidal:'#0a9bb5',boundary:'#7a5238',traverse:'#6a9a2a',rod:'#4d6470',other:'#6f6f6a',unknown:'#8a8a84'};
+const MKFG={benchmark:'<circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-width="2.6"/>',triangulation:'<path d="M16 8.5l7.5 13h-15z" fill="#fff"/>',horizontal:'<path d="M16 8l8 8-8 8-8-8z" fill="#fff"/>',reference:'<rect x="10.5" y="10.5" width="11" height="11" fill="#fff"/>',azimuth:'<path d="M16 8v16M8 16h16" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',tidal:'<path d="M7.5 18c2.5-5 5 5 8.5 0s6 5 8.5 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',boundary:'<path d="M10 9v14M22 9v14M10 16h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',traverse:'<path d="M8 22l8-12 8 12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>',rod:'<rect x="14.5" y="8" width="3" height="16" fill="#fff"/>',other:'<circle cx="11" cy="16" r="1.9" fill="#fff"/><circle cx="16" cy="16" r="1.9" fill="#fff"/><circle cx="21" cy="16" r="1.9" fill="#fff"/>',unknown:'<path d="M12.5 13a3.5 3.5 0 1 1 5 3.2c-1.1.6-1.5 1.2-1.5 2.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="22.5" r="1.4" fill="#fff"/>'};
+const MKF={};Object.keys(MK).forEach(k=>MKF[k]='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="8" fill="'+(MKFC[k]||MKFC.other)+'" stroke="#fffcf3" stroke-width="2"/>'+(MKFG[k]||MKFG.other)+'</svg>');
+const icT=(t,k)=>{const s=t==='weird'?MKW:t==='field'?MKF:MK;return 'data:image/svg+xml,'+encodeURIComponent(s[k]||s.other);};
 const ic=k=>icT(THEME,k);
 const U=(n,c)=>THEME==='weird'&&EMO[n]?`<span class="ui emo">${EMO[n]}</span>`:`<svg class="ui ${c||''}" viewBox="0 0 24 24" aria-hidden="true">${UI[n]||''}</svg>`;
 
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let feats=[],byPid=new Map(),active=new Set(Object.keys(CATS)),hideDone=false;
 let logs=JSON.parse(localStorage.getItem('logs')||'{}');
 let pos=null,heading=null,selected=null,cur='home';
@@ -217,6 +257,7 @@ function show(p){
  if(p==='home')buildHome();if(p==='near')buildNear();if(p==='found')buildFound();if(p==='search')buildSearch();if(p==='filter')buildFilter();
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
+$('appLogo').onclick=()=>show('home');$('appLogo').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show('home');}};
 $('bGear').onclick=()=>openSettings();
 $('bMenu').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('on');};
 document.addEventListener('click',()=>$('menu').classList.remove('on'));
@@ -226,8 +267,106 @@ $('mE').onclick=()=>{const a=document.createElement('a');a.href=URL.createObject
 $('mI').onclick=()=>{const i=document.createElement('input');i.type='file';i.onchange=async()=>{try{Object.assign(logs,JSON.parse(await i.files[0].text()));save();draw();}catch(e){alert('Bad file');}};i.click();};
 
 /* ---------- home ---------- */
-let profile=JSON.parse(localStorage.getItem('profile')||'null');
-if(!profile){profile={name:'Surveyor',since:Date.now()};localStorage.setItem('profile',JSON.stringify(profile));}
+let profile=JSON.parse(localStorage.getItem('profile')||'null')||{};
+profile=Object.assign({name:'Surveyor',since:Date.now(),bio:'',color:'',photo:'',nameChangedAt:0,dirty:false,dirtyName:false},profile);
+const COLOR_PRESETS=['#8bc34a','#ff9f1c','#4fc3f7','#ba68c8','#ef5350','#ffd54f','#4db6ac','#a1887f'];
+const saveProfileLocal=()=>{try{localStorage.setItem('profile',JSON.stringify(profile));}catch(e){console.error('profile not saved',e);}};
+saveProfileLocal();
+const safeColor=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'';
+const safePhoto=d=>typeof d==='string'&&d.length<=30000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d)?d:'';
+const cleanName=v=>String(v||'').replace(/\s+/g,' ').trim().slice(0,30);
+const NAME_WAIT=60000; // 1 minute between name changes
+const coolLeft=()=>Math.max(0,Math.ceil(((profile.nameChangedAt||0)+NAME_WAIT-Date.now())/1000));
+function avatarHTML(p,cls){
+ const ph=safePhoto(p.photo),c=safeColor(p.color),nm=String(p.name||'');
+ const inner=ph?`<img src="${ph}" alt="">`:(!nm||nm==='Surveyor'?U('person'):esc(nm[0].toUpperCase()));
+ return `<div class="av ${cls||''}"${c?` style="background:${c}"`:''}>${inner}</div>`;
+}
+function profileStats(){
+ if(!feats.length)return null;
+ const L_=Object.entries(logs).filter(([k])=>byPid.has(k));
+ const found=L_.filter(([,l])=>l.s==='found'),dnf=L_.filter(([,l])=>l.s==='dnf');
+ const counties=new Set(found.map(([k])=>byPid.get(k).properties.county).filter(Boolean));
+ return {found:found.length,dnf:dnf.length,counties:counties.size,badges:computeBadges().earned};
+}
+window.profileStats=profileStats;
+const myProfileView=()=>Object.assign({},profile,{stats:profileStats()});
+/* called by the cloud code when a synced profile exists */
+window.adoptCloudProfile=c=>{
+ profile.name=cleanName(c.name)||profile.name;profile.bio=String(c.bio||'').slice(0,160);profile.color=safeColor(c.color);profile.photo=safePhoto(c.photo);
+ if(+c.since)profile.since=+c.since;profile.nameChangedAt=+c.nameChangedAt||0;profile.dirty=false;profile.dirtyName=false;saveProfileLocal();
+};
+window.onAuthUi=()=>{if(cur==='search'&&$('sq'))runSearch();};
+function openProfile(p,isMe){
+ const st=p.stats,n=v=>Number(v)||0,m=$('pmodal');
+ m.innerHTML=`<div class="msheet"><div class="mh"><span>${isMe?'My profile':'Profile'}</span>${isMe?'<button id="pvE">Edit</button>':''}<button id="pvX">Close</button></div>
+ <div class="pcard">${avatarHTML(p,'lg')}<h2>${esc(p.name)}</h2>${p.bio?`<div class="bio">${esc(p.bio)}</div>`:''}<div class="sub">Member since ${new Date(+p.since||Date.now()).toLocaleDateString()}</div></div>
+ ${st?`<div class="stats"><div>${U('check')}<b>${n(st.found)}</b><span>Found</span></div><div>${U('x')}<b>${n(st.dnf)}</b><span>Not found</span></div><div>${U('county')}<b>${n(st.counties)}</b><span>Counties</span></div></div><div class="sub" style="text-align:center;padding:0 16px 18px">${n(st.badges)} badges earned</div>`:'<div class="empty" style="padding:24px">No stats shared yet.</div>'}</div>`;
+ m.classList.add('on');swipeClose(m);
+ $('pvX').onclick=()=>m.classList.remove('on');
+ if(isMe)$('pvE').onclick=()=>{m.classList.remove('on');openProfileEditor();};
+}
+$('pmodal').onclick=e=>{if(e.target===$('pmodal'))$('pmodal').classList.remove('on');};
+async function makeAvatar(file){
+ if(!/^image\//.test(file.type))throw new Error('Pick an image file.');
+ const url=URL.createObjectURL(file);
+ try{
+  const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('Could not read that image.'));i.src=url;});
+  const S=128,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
+  const side=Math.min(img.naturalWidth,img.naturalHeight),sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2;
+  x.fillStyle='#fff';x.fillRect(0,0,S,S);x.drawImage(img,sx,sy,side,side,0,0,S,S);
+  const d=c.toDataURL('image/jpeg',0.82);
+  if(!safePhoto(d))throw new Error('Image is too large after resizing.');
+  return d;
+ }finally{URL.revokeObjectURL(url);}
+}
+let pfTimer;
+function closePf(){clearInterval(pfTimer);$('pfmodal').classList.remove('on');}
+function openProfileEditor(){
+ let photo=profile.photo||'',color=profile.color||'';
+ const m=$('pfmodal');
+ m.innerHTML=`<div class="msheet"><div class="mh"><span>Edit profile</span><button id="pfX">Cancel</button><button id="pfS">Save</button></div>
+ <div style="padding:16px 16px 4px;text-align:center"><div id="pfAv"></div><div class="btns" style="justify-content:center"><button class="btn" id="pfUp">${U('upload')} Upload photo</button><button class="btn" id="pfRm">${U('trash')} Remove</button></div><input type="file" id="pfFile" accept="image/*" hidden></div>
+ <div class="sec">Display name</div><div style="padding:0 16px 8px"><input class="fld" id="pfName" maxlength="30" autocomplete="off" value="${esc(profile.name)}"><div class="sub" id="pfCool" style="margin-top:6px"></div></div>
+ <div class="sec">Bio</div><div style="padding:0 16px 8px"><textarea id="pfBio" maxlength="160" placeholder="Tell people what you hunt (160 characters)">${esc(profile.bio)}</textarea></div>
+ <div class="sec">Avatar color</div><div class="chips" id="pfCol">${COLOR_PRESETS.map(c=>`<button class="swc ${c===color?'on':''}" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('')}</div>
+ <div class="fmsg sub" id="pfMsg">${window.cloudUser?'Your profile is visible to other signed-in users and shows in search.':'Sign in from the Home tab to sync your profile and appear in search.'}</div></div>`;
+ m.classList.add('on');swipeClose(m);
+ const msg=(t,err)=>{const e=$('pfMsg');e.textContent=t;e.classList.toggle('err',!!err);};
+ const drawAv=()=>$('pfAv').innerHTML=avatarHTML({name:cleanName($('pfName').value)||profile.name,color,photo},'lg');
+ drawAv();
+ const tick=()=>{const left=coolLeft(),i=$('pfName');if(!i)return;i.disabled=left>0;
+  $('pfCool').textContent=left>0?`You can change your name again in ${left}s.`:'Names can be changed once a minute.';};
+ tick();clearInterval(pfTimer);pfTimer=setInterval(tick,500);
+ $('pfName').oninput=drawAv;
+ $('pfCol').querySelectorAll('.swc').forEach(b=>b.onclick=()=>{color=b.dataset.c;$('pfCol').querySelectorAll('.swc').forEach(x=>x.classList.toggle('on',x===b));drawAv();});
+ $('pfUp').onclick=()=>$('pfFile').click();
+ $('pfRm').onclick=()=>{photo='';drawAv();};
+ $('pfFile').onchange=async()=>{const f=$('pfFile').files[0];if(!f)return;try{photo=await makeAvatar(f);drawAv();msg('');}catch(e){msg(e.message||'Could not use that image.',true);}$('pfFile').value='';};
+ $('pfX').onclick=closePf;
+ $('pfS').onclick=async()=>{
+  const nm=cleanName($('pfName').value);
+  if(!nm){msg('Name cannot be empty.',true);return;}
+  const nameChanged=nm!==profile.name;
+  if(nameChanged&&coolLeft()>0){msg(`Wait ${coolLeft()}s before changing your name again.`,true);return;}
+  const prev={name:profile.name,nameChangedAt:profile.nameChangedAt};
+  profile.bio=$('pfBio').value.trim().slice(0,160);profile.color=color;profile.photo=photo;
+  if(nameChanged){profile.name=nm;profile.nameChangedAt=Date.now();}
+  profile.dirty=true;profile.dirtyName=profile.dirtyName||nameChanged;saveProfileLocal();
+  if(!window.cloudUser||!window.cloudSaveProfile){closePf();buildHome();return;}
+  $('pfS').disabled=true;msg('Saving...');
+  const r=await window.cloudSaveProfile(profile,profile.dirtyName);
+  $('pfS').disabled=false;
+  if(r.ok){profile.dirty=false;profile.dirtyName=false;saveProfileLocal();closePf();buildHome();return;}
+  if(r.code==='permission-denied'&&nameChanged){
+   profile.name=prev.name;profile.nameChangedAt=prev.nameChangedAt;profile.dirtyName=false;profile.dirty=false;saveProfileLocal();
+   msg('The server rejected that change. Names can only change once a minute, so wait a moment and try again. (If this keeps happening, the Firestore rules may not be published yet.)',true);return;
+  }
+  closePf();buildHome();
+  alert('Saved on this device, but syncing failed. It will retry automatically.');
+ };
+}
+$('pfmodal').onclick=e=>{if(e.target===$('pfmodal'))closePf();};
 function buildHome(){
  const BD=computeBadges();
  const L_=Object.entries(logs).filter(([k])=>byPid.has(k));
@@ -236,18 +375,18 @@ function buildHome(){
  const tot={},fnd={};feats.forEach(f=>tot[f.properties.category]=(tot[f.properties.category]||0)+1);
  found.forEach(([k])=>{const c=byPid.get(k).properties.category;fnd[c]=(fnd[c]||0)+1;});
  const recent=L_.sort((a,b)=>(b[1].t||0)-(a[1].t||0)).slice(0,5);
- $('p-home').innerHTML=`<div class="prof"><div class="av">${profile.name==='Surveyor'?U('person'):esc((profile.name||'?')[0].toUpperCase())}</div><div><h2>${esc(profile.name)}</h2><div class="sub">Member since ${new Date(profile.since).toLocaleDateString()}</div><div class="sub">${window.cloudUser?'Synced: '+esc(window.cloudUser.email||''):'Saved on this device'}</div></div><button id="pEdit">${U('edit')} Edit</button></div>
+ $('p-home').innerHTML=`<div class="prof" id="profCard" style="cursor:pointer">${avatarHTML(profile)}<div style="min-width:0"><h2>${esc(profile.name)}</h2>${profile.bio?`<div class="sub">${esc(profile.bio)}</div>`:''}<div class="sub">Member since ${new Date(profile.since).toLocaleDateString()}</div><div class="sub">${window.cloudUser?'Synced: '+esc(window.cloudUser.email||''):'Saved on this device'}</div></div><button id="pEdit">${U('edit')} Edit</button></div>
  <div class="stats"><div>${U('check')}<b>${found.length}</b><span>Found</span></div><div>${U('x')}<b>${dnf.length}</b><span>Not found</span></div><div>${U('county')}<b>${counties.size}</b><span>Counties</span></div></div>
- <div style="padding:0 16px 14px"><div class="sbox" style="margin:0"><input id="hq" placeholder="PID, name or lat,lon"><button id="hgo">${U('search')}</button></div></div>
+ <div style="padding:0 16px 14px"><div class="sbox" style="margin:0"><input id="hq" placeholder="PID, name, person or lat,lon"><button id="hgo" aria-label="Search">${U('search')}</button></div></div>
  <div class="card" id="badgeBtn" style="cursor:pointer;display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Badges &amp; achievements</b><div class="sub">${BD.earned} of ${BD.total} earned. Tap to see progress.</div></div><div style="display:flex;gap:2px">${BD.list.filter(b=>b.done).slice(-3).map(b=>badgeSVG(b).replace('width="44" height="44"','width="30" height="30"')).join('')}</div></div>
  <div class="card"><h3>Progress by type</h3>${Object.keys(tot).map(k=>`<div class="pr"><img src="${ic(k)}"><span style="width:110px">${CATS[k]}</span><div class="bar"><i style="width:${(fnd[k]||0)/tot[k]*100}%"></i></div><em>${fnd[k]||0} / ${tot[k]}</em></div>`).join('')||'<div class="sub">No data loaded.</div>'}</div>
- <div class="card"><h3>Recent logs</h3>${recent.length?recent.map(([k,l])=>`<div class="pr" style="cursor:pointer" data-pid="${k}"><img src="${ic(byPid.get(k).properties.category)}"><span style="flex:1">${esc(byPid.get(k).properties.name||k)}</span><em style="min-width:90px">${l.s==='found'?U('check'):U('x')} ${new Date(l.t).toLocaleDateString()}</em></div>`).join(''):'<div class="sub">Nothing yet. Open a marker and tap Found.</div>'}</div>
+ <div class="card"><h3>Recent logs</h3>${recent.length?recent.map(([k,l])=>`<div class="pr" style="cursor:pointer" data-pid="${esc(k)}"><img src="${ic(byPid.get(k).properties.category)}"><span style="flex:1">${esc(byPid.get(k).properties.name||k)}</span><em style="min-width:90px">${l.s==='found'?U('check'):U('x')} ${new Date(l.t).toLocaleDateString()}</em></div>`).join(''):'<div class="sub">Nothing yet. Open a marker and tap Found.</div>'}</div>
  <div class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Account</b><div class="sub">${window.cloudUser?'Signed in. Logs sync to your account.':'Sign in to back up and sync your logs.'}</div></div><button class="btn" id="acctBtn">${window.cloudUser?'Sign out':'Sign in with Google'}</button><button class="btn" id="expBtn">Export</button></div>
  <div class="info" style="padding:0 16px 20px;margin:0"><b>${feats.length.toLocaleString()}</b> markers loaded · Location: ${pos?ddm(pos.lat,'N','S')+' '+ddm(pos.lng,'E','W'):'not acquired'}<br>Data: NOAA National Geodetic Survey</div>`;
   document.querySelectorAll('#p-home [data-pid]').forEach(b=>b.onclick=()=>openDetail(b.dataset.pid));
  
  $('acctBtn').onclick=()=>window.cloudToggle&&cloudToggle();$('badgeBtn').onclick=openBadges;$('expBtn').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(logs,null,1)],{type:'application/json'}));a.download='iowa-marks-logs.json';a.click();};
- $('pEdit').onclick=()=>{const n=prompt('Your name',profile.name);if(n&&n.trim()){profile.name=n.trim().slice(0,30);localStorage.setItem('profile',JSON.stringify(profile));buildHome();}};
+ $('pEdit').onclick=e=>{e.stopPropagation();openProfileEditor();};$('profCard').onclick=()=>openProfile(myProfileView(),true);
  const go=()=>{const v=$('hq').value.trim();if(v)gotoQuery(v);};
  $('hgo').onclick=go;$('hq').onkeydown=e=>{if(e.key==='Enter')go();};
 }
@@ -260,7 +399,7 @@ function gotoQuery(v){
 /* ---------- lists ---------- */
 function itemHTML(f,showDist){const p=f.properties,s=st(p.pid);const o=origin();const [la,lo]=ll(f);
  const d=dist(o.lat,o.lng,la,lo);const br=bearing(o.lat,o.lng,la,lo);
- return `<div class="item" data-pid="${p.pid}"><img src="${ic(p.category)}"><div><b>${esc(p.name)||p.pid}</b><div class="sub">${p.pid} · ${esc(p.markerText||CATS[p.category])}${s==='found'?' · '+U('check')+' found':s==='dnf'?' · '+U('x')+' not found':''}</div></div>
+ return `<div class="item" data-pid="${esc(p.pid)}"><img src="${ic(p.category)}"><div><b>${esc(p.name||p.pid)}</b><div class="sub">${esc(p.pid)} · ${esc(p.markerText||CATS[p.category])}${s==='found'?' · '+U('check')+' found':s==='dnf'?' · '+U('x')+' not found':''}</div></div>
  ${showDist?`<div class="d">${arrowSVG(br-(heading||0))}${fmt(d)}</div>`:''}</div>`;}
 function bindItems(root){root.querySelectorAll('.item[data-pid]').forEach(e=>e.onclick=()=>openDetail(e.dataset.pid));}
 function buildNear(){
@@ -276,12 +415,29 @@ function buildFound(){
 }
 function buildSearch(){
  if($('sq'))return;
- $('p-search').innerHTML=`<div style="padding:12px 16px"><div class="sbox" style="margin:0"><input id="sq" placeholder="PID or name (min 2 letters)"><button id="sgo">${U('search')}</button></div></div><div id="sres"></div>`;
- $('sq').oninput=runSearch;$('sgo').onclick=runSearch;
+ $('p-search').innerHTML=`<div style="padding:12px 16px"><div class="sbox" style="margin:0"><input id="sq" placeholder="PID, marker name or person"><button id="sgo" aria-label="Search">${U('search')}</button></div></div><div id="pres"></div><div id="sres"></div>`;
+ $('sq').oninput=runSearch;$('sgo').onclick=runSearch;searchPeople('');
 }
-function runSearch(){const q=$('sq').value.trim().toLowerCase();if(q.length<2){$('sres').innerHTML='';return;}
+let pTok=0,pTimer,PEOPLE={};
+const personHTML=p=>`<div class="item" data-uid="${esc(p.uid)}">${avatarHTML(p,'sm')}<div><b>${esc(p.name)}</b><div class="sub">${p.bio?esc(p.bio):'Member since '+new Date(+p.since||Date.now()).toLocaleDateString()}</div></div>${p.stats?`<div class="d"><b>${Number(p.stats.found)||0}</b><br>found</div>`:''}</div>`;
+function searchPeople(q){
+ clearTimeout(pTimer);const tok=++pTok,box=$('pres');if(!box)return;
+ const hint=t=>box.innerHTML=t?`<div class="sub" style="padding:0 16px 10px">${t}</div>`:'';
+ if(!window.cloudUser||!window.cloudSearchProfiles){hint('Sign in (Home tab) to search profiles too.');return;}
+ if(q.length<2){hint('');return;}
+ pTimer=setTimeout(async()=>{
+  let r;try{r=await window.cloudSearchProfiles(q)||[];}catch(e){console.error('profile search failed',e);if(tok===pTok)hint('Profile search is unavailable right now.');return;}
+  if(tok!==pTok)return;
+  PEOPLE={};r.forEach(p=>PEOPLE[p.uid]=p);
+  box.innerHTML=r.length?'<div class="sech">People</div>'+r.map(personHTML).join(''):'';
+  box.querySelectorAll('[data-uid]').forEach(e=>e.onclick=()=>{const me=window.cloudUser&&e.dataset.uid===window.cloudUser.uid;openProfile(me?myProfileView():PEOPLE[e.dataset.uid],me);});
+ },300);
+}
+function runSearch(){const q=$('sq').value.trim().toLowerCase();
+ searchPeople(q.length<2?'':q);
+ if(q.length<2){$('sres').innerHTML='';return;}
  const res=feats.filter(f=>f.properties.pid.toLowerCase().includes(q)||(f.properties.name||'').toLowerCase().includes(q)||(f.properties.county||'').toLowerCase().includes(q)).slice(0,60);
- $('sres').innerHTML=res.map(f=>itemHTML(f,true)).join('')||'<div class="empty">'+U('empty')+'No results.</div>';bindItems($('sres'));}
+ $('sres').innerHTML=res.length?'<div class="sech">Markers</div>'+res.map(f=>itemHTML(f,true)).join(''):'<div class="empty">'+U('empty')+'No markers found.</div>';bindItems($('sres'));}
 function buildFilter(){
  const counts={};feats.forEach(f=>counts[f.properties.category]=(counts[f.properties.category]||0)+1);
  $('p-filter').innerHTML=Object.keys(CATS).filter(k=>counts[k]).map(k=>`<label><input type="checkbox" data-k="${k}" ${active.has(k)?'checked':''}><img src="${ic(k)}">${CATS[k]} (${counts[k]})</label>`).join('');
@@ -326,6 +482,7 @@ function draw(){
  }else{if(v.length>3000)v=v.slice(0,3000);
   for(const f of v){const p=f.properties,s=st(p.pid),r=z>=11.5?7:5;
    if(THEME==='weird'){L.circleMarker(ll(f),{radius:z>=11.5?6:4,weight:1.5,color:'#fff',fillColor:s==='found'?'#2e7d32':COLORS[p.category]||'#777',fillOpacity:.95}).on('click',()=>openSheet(p.pid)).addTo(layer);continue;}
+   if(THEME==='field'){L.circleMarker(ll(f),{radius:z>=11.5?6.5:4.5,weight:1.5,color:'#fffcf3',fillColor:s==='found'?'#2e7d32':s==='dnf'?'#c62828':COLORS[p.category]||'#777',fillOpacity:1}).on('click',()=>openSheet(p.pid)).addTo(layer);continue;}
    L.circleMarker(ll(f),{radius:r,weight:1.5,color:'#6b7177',fillColor:'#b7bcc2',fillOpacity:1}).on('click',()=>openSheet(p.pid)).addTo(layer);
    L.circleMarker(ll(f),{radius:r/2.4,weight:0,fillColor:s==='found'?'#2e7d32':s==='dnf'?'#c62828':COLORS[p.category]||'#777',fillOpacity:1}).on('click',()=>openSheet(p.pid)).addTo(layer);}
   chip.textContent=v.length+' markers · zoom in for icons';chip.style.opacity=1;}
@@ -336,8 +493,8 @@ map.on('click',()=>$('sheet').classList.remove('open'));
 function openSheet(pid){
  const f=byPid.get(pid),p=f.properties,s=st(pid);selected=pid;const [la,lo]=ll(f);
  const o=pos?`${fmt(dist(pos.lat,pos.lng,la,lo))}`:'';
- $('sheet').innerHTML=`<div class="grab"></div><div class="row"><img class="t" src="${ic(p.category)}"><div style="flex:1"><h2>${esc(p.name)||p.pid}</h2>
- <div class="sub">${p.pid} · ${esc(p.markerText||CATS[p.category])}${o?' · '+o:''}</div></div></div>
+ $('sheet').innerHTML=`<div class="grab"></div><div class="row"><img class="t" src="${ic(p.category)}"><div style="flex:1"><h2>${esc(p.name||p.pid)}</h2>
+ <div class="sub">${esc(p.pid)} · ${esc(p.markerText||CATS[p.category])}${o?' · '+o:''}</div></div></div>
  <div class="btns"><button class="btn d" id="sDet">${U('info')} Details</button><button class="btn" id="sFound">${U('check')} ${s==='found'?'Found (undo)':'Found'}</button><button class="btn" data-nav>${U('nav')} Navigate</button></div>`;
  $('sheet').classList.add('open');$('sDet').onclick=()=>openDetail(pid);
  $('sFound').onclick=()=>{if(st(pid)==='found')delete logs[pid];else logs[pid]={s:'found',t:Date.now(),note:(logs[pid]&&logs[pid].note)||''};save();openSheet(pid);draw();};
@@ -368,11 +525,11 @@ function openDetail(pid){
  const f=byPid.get(pid),p=f.properties;selected=pid;const [la,lo]=ll(f);
  $('dbar').style.background=COLORS[p.category]||'#424242';$('dTtl').textContent=p.name||p.pid;
  const kv=(k,v)=>v?`<div class="kv"><b>${k}</b><span>${esc(v)}</span></div>`:'';
- $('t0').innerHTML=`<div style="display:flex;gap:16px;align-items:center;margin-bottom:12px"><img src="${ic(p.category)}" width="56" height="56"><div style="flex:1"><h2>${esc(p.name)||p.pid}</h2><div class="sub">${esc(CATS[p.category])}</div></div><div id="dArrow" style="text-align:center;width:70px"></div></div>
+ $('t0').innerHTML=`<div style="display:flex;gap:16px;align-items:center;margin-bottom:12px"><img src="${ic(p.category)}" width="56" height="56"><div style="flex:1"><h2>${esc(p.name||p.pid)}</h2><div class="sub">${esc(CATS[p.category])}</div></div><div id="dArrow" style="text-align:center;width:70px"></div></div>
  ${kv('PID',p.pid)}${kv('County',p.county)}${kv('Marker',p.markerText)}${kv('Setting',p.setting)}${kv('Stamping',p.stamping)}
  ${kv('Position',ddm(la,'N','S')+'  '+ddm(lo,'E','W'))}${kv('Accuracy',p.scaled?'Approximate (scaled)':'Adjusted')}${(p.scaled||p.status)?'<div class="warnb">'+U('warn')+(p.status?'Possibly '+p.status:'Approximate (scaled) position')+'</div>':''}
  <div class="btns"><button class="btn d" data-nav>${U('nav')} Navigate</button>
- <button class="btn" id="dMap">${U('pin')} Show on map</button><a class="btn" target="_blank" rel="noopener" href="https://www.ngs.noaa.gov/cgi-bin/ds_mark.prl?PidBox=${pid}">${U('doc')} NGS datasheet</a></div>`;
+ <button class="btn" id="dMap">${U('pin')} Show on map</button><a class="btn" target="_blank" rel="noopener" href="https://www.ngs.noaa.gov/cgi-bin/ds_mark.prl?PidBox=${encodeURIComponent(pid)}">${U('doc')} NGS datasheet</a></div>`;
  $('t1').innerHTML=`<div class="desc">${esc(p.desc)||'No description available.'}</div>`;
  renderLog();
  $('dMap').onclick=()=>{closeDetail();show('map');setTimeout(()=>{map.flyTo(ll(f),Math.max(map.getZoom(),16),{duration:.8});openSheet(pid);},120);};
@@ -399,7 +556,7 @@ $('swipe').onscroll=()=>setTab(Math.round($('swipe').scrollLeft/$('swipe').clien
 addEventListener('popstate',()=>closeDetail());
 
 function openSettings(){
- const th=[['grey','Grey Theme (AI Slop)','Default. Simple grey icons with small colored parts.'],['dark','Dark Theme (AI Slop)','Everything darker. Same grey icons.'],['weird','Weird Theme (AI Slop)','The first version: bright colored shapes.']];
+ const th=[['grey','Grey Theme (AI Slop)','Default. Simple grey icons with small colored parts.'],['dark','Dark Theme (AI Slop)','Everything darker. Same grey icons.'],['weird','Weird Theme (AI Slop)','The first version: bright colored shapes.'],['field','Field Notes Theme (Claude\u2019s Own)','Forest green, warm paper and safety orange, with rounded corners and colored tile markers.']];
  $('smodal').innerHTML=`<div class="msheet"><div class="mh"><span>Settings</span><button id="sX">Close</button></div><div class="sec">Theme</div>`+
  th.map(([k,n,d])=>`<label class="opt"><input type="radio" name="th" value="${k}" ${THEME===k?'checked':''}><div style="flex:1">${n}<small>${d}</small></div><div class="pv">${['benchmark','triangulation','reference','azimuth'].map(x=>`<img src="${icT(k,x)}">`).join('')}</div></label>`).join('')+`</div>`;
  $('smodal').classList.add('on');
@@ -464,7 +621,7 @@ function swipeClose(modal){
 function openNav(pid){
  const f=byPid.get(pid),p=f.properties,[la,lo]=ll(f),c=la+','+lo;
  const apps=[['Google Maps','https://www.google.com/maps/dir/?api=1&destination='+c],['Apple Maps','https://maps.apple.com/?daddr='+c],['Waze','https://waze.com/ul?ll='+c+'&navigate=yes']];
- $('nmodal').innerHTML=`<div class="msheet"><div class="mh"><span>${esc(p.name)||p.pid}</span><button id="nX">Close</button></div>
+ $('nmodal').innerHTML=`<div class="msheet"><div class="mh"><span>${esc(p.name||p.pid)}</span><button id="nX">Close</button></div>
  <div id="nArrow" style="width:140px;margin:14px auto;text-align:center">Waiting for your location...</div>
  <div class="sec">Open in another app</div>
  <div class="btns" style="padding:0 16px">${apps.map(([n,u])=>`<a class="btn" target="_blank" rel="noopener" href="${u}">${n}</a>`).join('')}<button class="btn" id="nOther">Other apps</button><button class="btn" id="nCopy">Copy coordinates</button></div></div>`;
@@ -482,26 +639,80 @@ fetch('data/marks.geojson').then(r=>r.json()).then(d=>{feats=d.features;feats.fo
  if(feats.length&&feats.length<20){map.fitBounds(L.geoJSON(d).getBounds().pad(.3));}buildHome();});
 buildHome();
 document.querySelectorAll('[data-u]').forEach(e=>e.outerHTML=U(e.dataset.u));
-const fav=document.createElement('link');fav.rel='icon';fav.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#424242"/><path d="M6 9h15l2 2 2 3-1.5 3 1.5 2-2 4-2 2H6z" fill="#b7bcc2" stroke="#6b7177" stroke-width="1.5"/><circle cx="24" cy="14" r="2.4" fill="#8bc34a"/></svg>');document.head.appendChild(fav);
+const fav=document.createElement('link');fav.rel='icon';fav.href='icon-192.png';document.head.appendChild(fav);
 </script><script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import{getFirestore,doc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import{getFirestore,doc,getDoc,setDoc,collection,query,where,limit,getDocs,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCI3hwlwRNiptEHYX2hlPlmH0BC-L07Xvg",authDomain:"marks-50332.firebaseapp.com",projectId:"marks-50332",storageBucket:"marks-50332.firebasestorage.app",messagingSenderId:"126433025602",appId:"1:126433025602:web:160adcf1b0aff322b9d7db"});
 const auth=getAuth(app),db=getFirestore(app);
 const ref=u=>doc(db,'users',u.uid,'private','logs');
+const pref=u=>doc(db,'profiles',u.uid);   // public-to-signed-in-users profile (name, bio, color, photo, stats)
 const BETA_OPEN=true; // set to false to stop giving the Beta Tester badge to new accounts
-let timer=null;
-window.cloudPush=()=>{const u=auth.currentUser;if(!u)return;clearTimeout(timer);timer=setTimeout(()=>setDoc(ref(u),{logs:JSON.stringify(logs),granted:grants,updated:Date.now()}).catch(e=>console.error('sync failed',e)),1500);};
+let timer=null,pExists=false;
+const ms=t=>t&&t.toMillis?t.toMillis():(typeof t==='number'?t:0);
+const publicFields=p=>({name:p.name,nameLower:p.name.toLowerCase(),bio:p.bio||'',color:p.color||'',photo:p.photo||'',since:p.since});
+
+/* create or update my profile. Name changes stamp a server time so the rules can enforce the 1-minute wait. */
+window.cloudSaveProfile=async(p,nameChanged)=>{
+ const u=auth.currentUser;if(!u)return{ok:false,code:'signed-out'};
+ try{
+  const st=window.profileStats&&window.profileStats();
+  if(!pExists){
+   await setDoc(pref(u),Object.assign(publicFields(p),{nameChangedAt:serverTimestamp(),updated:Date.now()},st?{stats:st}:{}));
+   pExists=true;
+  }else{
+   const d=Object.assign(publicFields(p),{updated:Date.now()});delete d.since;
+   if(nameChanged)d.nameChangedAt=serverTimestamp();
+   if(st)d.stats=st;
+   await setDoc(pref(u),d,{merge:true});
+  }
+  return{ok:true};
+ }catch(e){console.error('profile save failed',e);return{ok:false,code:e.code||String(e)};}
+};
+/* people search: prefix match on the lower-cased name */
+window.cloudSearchProfiles=async q=>{
+ if(!auth.currentUser)return[];
+ q=String(q).toLowerCase().trim();if(q.length<2)return[];
+ const snap=await getDocs(query(collection(db,'profiles'),where('nameLower','>=',q),where('nameLower','<=',q+'\uf8ff'),limit(12)));
+ return snap.docs.map(d=>{const x=d.data();return{uid:d.id,name:x.name,bio:x.bio,color:x.color,photo:x.photo,since:x.since,stats:x.stats||null};});
+};
+async function syncProfile(u){
+ const s=await getDoc(pref(u));
+ if(s.exists()){
+  pExists=true;const c=s.data();
+  if(profile.dirty){ // I edited while signed out / offline: push it up first
+   const r=await window.cloudSaveProfile(profile,!!profile.dirtyName&&profile.name!==c.name);
+   if(r.ok){profile.dirty=false;profile.dirtyName=false;saveProfileLocal();return;}
+  }
+  window.adoptCloudProfile({name:c.name,bio:c.bio,color:c.color,photo:c.photo,since:c.since,nameChangedAt:ms(c.nameChangedAt)});
+ }else{
+  pExists=false;
+  if(profile.name&&profile.name!=='Surveyor'){ // only publish a profile once a name was chosen
+   const r=await window.cloudSaveProfile(profile,true);
+   if(r.ok){profile.nameChangedAt=Date.now();profile.dirty=false;profile.dirtyName=false;saveProfileLocal();}
+  }
+ }
+}
+window.cloudPush=()=>{const u=auth.currentUser;if(!u)return;clearTimeout(timer);timer=setTimeout(async()=>{
+ try{await setDoc(ref(u),{logs:JSON.stringify(logs),granted:grants,updated:Date.now()});}catch(e){console.error('sync failed',e);}
+ try{
+  if(profile.dirty){const r=await window.cloudSaveProfile(profile,!!profile.dirtyName);if(r.ok){profile.dirty=false;profile.dirtyName=false;saveProfileLocal();}}
+  else if(pExists){const st=window.profileStats&&window.profileStats();if(st)await setDoc(pref(u),{stats:st,updated:Date.now()},{merge:true});}
+ }catch(e){console.error('profile sync failed',e);}
+},1500);};
 window.cloudToggle=()=>{if(auth.currentUser)signOut(auth);else signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert('Sign-in failed: '+e.code));};
 onAuthStateChanged(auth,async u=>{
  window.cloudUser=u||null;
  if(u){try{const s=await getDoc(ref(u));if(s.exists()){const r=JSON.parse(s.data().logs||'{}');for(const k in r){if(!logs[k]||(r[k].t||0)>(logs[k].t||0))logs[k]=r[k];}
   const g=s.data().granted||{};for(const k in g){if(!grants[k]||g[k]<grants[k])grants[k]=g[k];}}
   if(BETA_OPEN&&!grants.beta)grants.beta=Date.now();
-  localStorage.setItem('grants',JSON.stringify(grants));localStorage.setItem('logs',JSON.stringify(logs));cloudPush();}catch(e){console.error('load failed',e);}}
+  localStorage.setItem('grants',JSON.stringify(grants));localStorage.setItem('logs',JSON.stringify(logs));cloudPush();}catch(e){console.error('load failed',e);}
+  try{await syncProfile(u);}catch(e){console.error('profile load failed',e);}
+ }else pExists=false;
  if(typeof buildHome==='function'&&feats.length)buildHome();
  if(typeof draw==='function')try{draw();}catch(e){}
+ if(window.onAuthUi)window.onAuthUi();
 });
 </script>
 </body></html>
